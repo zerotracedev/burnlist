@@ -113,7 +113,7 @@ function renderScout() {
   }).filter((d) => d.player);
   const thin = [...depth].sort((a, b) => a.deep - b.deep || b.games - a.games)[0];
   const cards = [];
-  if (t.firstPickBlue[0]) {
+  if (t.firstPickBlue[0] && t.firstPickBlue[0].n >= 3 && t.firstPickBlue[0].n / t.blue.games >= 0.15) {
     cards.push({ big: t.firstPickBlue[0].key, text: `is their most common blue-side first pick`, ev: `${t.firstPickBlue[0].n} of ${t.blue.games} blue games${t.firstPickBlue[1] ? `; next ${t.firstPickBlue[1].key} (${t.firstPickBlue[1].n})` : ""}` });
   }
   if (t.bansAgainst[0]) {
@@ -528,7 +528,7 @@ function renderLeague() {
     + bars(d.map((r) => ({ label: `G${r.game}`, a: r.share, b: null, n: r.picks / 10 })), "All teams", "")
     + `<table class="decay"><thead><tr><th>Game</th><th>Comfort picks</th><th>All picks</th><th>Share</th></tr></thead><tbody>${d.map((r) => `<tr><td>G${r.game}</td><td class="num">${r.comfortPicks}</td><td class="num">${r.picks}</td><td class="num">${pct(r.share)}</td></tr>`).join("")}</tbody></table>`;
   const f = state.summary.fearless;
-  $("#league-facts").innerHTML = `<p><strong>${f.series_with_repeats}</strong> of ${f.multi_game_series} multi-game series in the sample repeat a champion, which confirms these events used Fearless Draft. Data fetched ${esc(state.summary.fetched)} from Leaguepedia.</p>
+  $("#league-facts").innerHTML = `<p><strong>${f.series_with_repeats}</strong> of ${f.multi_game_series} multi-game series in the sample repeat a champion, which confirms these events used Fearless Draft. ${state.grid ? "Source: official GRID event data, built locally" : `Data fetched ${esc(state.summary.fetched)} from Leaguepedia`}.</p>
     <p>Why it matters for prep: by game 3, most picks come from outside a team's comfort zone. The deeper team wins the late games, and a champion you take away in the first game stays taken.</p>`;
   const m = state.summary.winModel;
   if (m) {
@@ -537,7 +537,9 @@ function renderLeague() {
     $("#winmodel").innerHTML = `<p class="lede">A live win-probability bar is easy to draw and hard to earn. We trained a logistic model on what was known before each game: team Elo, each player's games on their champion, and the champion's league win rate. Trained on the first ${e.train} games in date order and tested on the last ${e.test.games}:</p>
       <table class="mini"><thead><tr><th>Model</th><th>Accuracy</th><th>Brier</th><th>Log loss</th></tr></thead><tbody>
       ${row("Draft + Elo", e.test)}${row("Elo only", e.eloOnly)}${row("Blue side always wins", e.blueSideOnly)}</tbody></table>
-      <p class="muted">Lower Brier and log loss are better. The draft features add nothing measurable on this sample, and the test set is mostly Worlds, where Elo from regional play does not carry over. So Burnlist shows records with their sample sizes (for example "Team Liquid are 11–0 with Ambessa") instead of a win percentage it cannot back up. The model is in <code>pipeline/winmodel.py</code>.</p>`;
+      <p class="muted">Lower Brier and log loss are better. ${e.test.logloss < e.eloOnly.logloss - 0.005
+        ? "Here the draft features add a little over team strength alone."
+        : `The draft features add nothing measurable over team strength (Elo) alone${e.eloOnly.logloss < e.blueSideOnly.logloss ? ", which is what carries the model" : ", and on this test set even Elo does not beat the side baseline"}.`} A meter that moves with every pick would be showing noise, so Burnlist shows records with their sample sizes instead. The model is in <code>pipeline/winmodel.py</code>.</p>`;
   }
 }
 

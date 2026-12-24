@@ -106,16 +106,16 @@ before each game (team Elo; each player's games on their champion; the champion'
 league win rate), trained on the first 70% of games in date order and tested on the last
 30%:
 
-| Model (test, 123 games) | Accuracy | Brier | Log loss |
-|---|---|---|---|
-| Draft + Elo | 56.1% | 0.274 | 0.756 |
-| Elo only | 56.1% | 0.258 | 0.714 |
-| Blue side always wins | 56.9% | 0.247 | 0.686 |
+| Model | Leaguepedia test (123 games) | GRID test (508 games) |
+|---|---|---|
+| Draft + Elo | 56.1% acc · log loss 0.756 | 65% acc · log loss 0.655 |
+| Elo only | 56.1% · 0.714 | 65% · 0.655 |
+| Blue side always wins | 56.9% · 0.686 | 54% · 0.691 |
 
-The draft features add nothing measurable, and the test period is mostly Worlds, where
-regional Elo does not transfer. A coach should not be shown a percentage that a coin flip
-on side matches, so Burnlist shows records with sample sizes instead, and the League tab
-shows this table.
+On both datasets the draft features add nothing measurable over team strength. On the
+larger GRID sample Elo does carry real signal (65%), but that number does not move when a
+pick is made, so a "live draft win-%" would be showing noise. Burnlist shows records with
+sample sizes instead, and the League tab shows this test.
 
 **Ban targets.** For each champion a team has played at least 4 times, Burnlist compares
 their record with it and without it, smoothed toward 50% (2 wins in 4 virtual games) so a
