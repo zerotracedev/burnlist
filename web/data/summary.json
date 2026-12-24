@@ -1,0 +1,58 @@
+{
+  "source": "Leaguepedia (lol.fandom.com), CC BY-SA 3.0",
+  "fetched": "2026-12-24T14:37:04Z",
+  "events": [
+    "Americas Cup 2026",
+    "Esports World Cup 2026 Online Qualifier: North America",
+    "LCS 2026 Lock-In",
+    "LCS 2026 Spring",
+    "LCS 2026 Spring Playoffs",
+    "LCS 2026 Summer",
+    "LCS 2026 Summer Playoffs",
+    "Worlds 2026 Main Event",
+    "Worlds 2026 Play-In"
+  ],
+  "games": 410,
+  "skipped": 0,
+  "teams": 25,
+  "from": "2026-01-24",
+  "to": "2026-11-14",
+  "fearless": {
+    "series": 161,
+    "multi_game_series": 140,
+    "series_with_repeats": 0,
+    "examples": []
+  },
+  "comfortDecay": [
+    {
+      "game": 1,
+      "comfortPicks": 605,
+      "picks": 1610,
+      "share": 0.376
+    },
+    {
+      "game": 2,
+      "comfortPicks": 417,
+      "picks": 1400,
+      "share": 0.298
+    },
+    {
+      "game": 3,
+      "comfortPicks": 169,
+      "picks": 780,
+      "share": 0.217
+    },
+    {
+      "game": 4,
+      "comfortPicks": 47,
+      "picks": 240,
+      "share": 0.196
+    },
+    {
+      "game": 5,
+      "comfortPicks": 7,
+      "picks": 70,
+      "share": 0.1
+    }
+  ]
+}

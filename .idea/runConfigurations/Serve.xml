@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="3. Serve web app (localhost:8000)" type="PythonConfigurationType" factoryName="Python">
+    <option name="MODULE_MODE" value="true" />
+    <option name="SCRIPT_NAME" value="http.server" />
+    <option name="PARAMETERS" value="8000 -d web" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>

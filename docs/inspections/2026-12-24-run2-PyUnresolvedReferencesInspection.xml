@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/analyze.py</file>
+  <line>124</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>45</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/analyze.py</file>
+  <line>173</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute 'setdefault'</description>
+  <highlighted_element>setdefault</highlighted_element>
+  <language>Python</language>
+  <offset>14</offset>
+  <length>10</length>
+</problem>
+</problems>

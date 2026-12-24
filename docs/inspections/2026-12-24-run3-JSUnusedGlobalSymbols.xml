@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/engine.js</file>
+  <line>334</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/engine.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused function fearlessLocked</description>
+  <highlighted_element>fearlessLocked</highlighted_element>
+  <language>JavaScript</language>
+  <offset>16</offset>
+  <length>14</length>
+</problem>
+</problems>

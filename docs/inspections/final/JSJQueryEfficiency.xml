@@ -1,0 +1,91 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>23</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#us&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>24</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#them&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>25</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#length&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>26</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#us&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>27</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#them&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>28</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#length&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>164</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#deny&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>302</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#advice&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>12</length>
+</problem>
+</problems>

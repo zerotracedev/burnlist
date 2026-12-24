@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burnlist · Fearless draft prep</title>
+  <meta name="description" content="Burnlist: Fearless Draft series prep for League of Legends coaches. Opponent pick/ban tendencies with sample sizes, a series forecast of how each player's champion pool runs out, deny picks, and a draft board that tracks burned champions across a Bo5.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <strong>BURNLIST</strong>
+        <small>Fearless series prep · Cloud9 LoL</small>
+      </div>
+    </div>
+    <div class="matchup">
+      <label>Us <select id="us"></select></label>
+      <span class="vs">vs</span>
+      <label>Opponent <select id="them"></select></label>
+      <label>Series <select id="length"><option value="3">Bo3</option><option value="5" selected>Bo5</option></select></label>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="scout" aria-selected="true">Scout</button>
+      <button role="tab" data-tab="plan">Series plan</button>
+      <button role="tab" data-tab="board">Draft board</button>
+      <button role="tab" data-tab="league">League</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="dataset" class="dataset"></p>
+
+    <section id="tab-scout" class="tab" role="tabpanel">
+      <div class="head-row">
+        <h1 id="scout-title">Scout</h1>
+        <p id="scout-record" class="record"></p>
+      </div>
+      <div class="cards" id="insights"></div>
+      <h2>Roster and champion pools <span class="hint">current roster from the latest game · ★ = team's top 3 in that role</span></h2>
+      <div class="pools" id="pools"></div>
+      <div class="split">
+        <div>
+          <h2>Priority <span class="hint">counts over their games</span></h2>
+          <div class="tables" id="priority"></div>
+        </div>
+        <div>
+          <h2>Fearless shift <span class="hint">share of picks on a top-3 comfort champion, by game in series</span></h2>
+          <div id="shift"></div>
+          <h2>Macro context <span class="hint">averages per game</span></h2>
+          <div id="macro"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-plan" class="tab" role="tabpanel" hidden>
+      <div class="head-row">
+        <h1 id="plan-title">Series plan</h1>
+        <p class="record">Model: each player picks from their own pool first, then their team's, then the role's league pool, never a champion already picked in the series. <span id="plan-runs"></span></p>
+      </div>
+      <h2>How their pools run out <span class="hint">chance each player is on one of the team's top-3 comfort picks for the role, per game</span></h2>
+      <div id="forecast"></div>
+      <h2>Deny picks <span class="hint">champions they rely on that our player in the same role also plays. Pick it in game 1, and it's gone for both teams for the series.</span></h2>
+      <div id="deny"><p class="muted">Working…</p></div>
+    </section>
+
+    <section id="tab-board" class="tab" role="tabpanel" hidden>
+      <div class="head-row">
+        <h1>Draft board</h1>
+        <div class="board-controls">
+          <div class="game-tabs" id="game-tabs"></div>
+          <label>Our side <select id="our-side"><option value="blue">Blue</option><option value="red">Red</option></select></label>
+          <button id="undo" type="button">Undo</button>
+          <button id="reset-game" type="button">Clear game</button>
+          <button id="export" type="button">Copy series notes</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="draft" id="draft"></div>
+        <div class="picker">
+          <label for="search" class="sr-only">Search champion</label>
+          <input id="search" type="search" placeholder="Search champion…" autocomplete="off">
+          <div class="champ-grid" id="champ-grid"></div>
+        </div>
+        <aside class="advice" id="advice"></aside>
+      </div>
+    </section>
+
+    <section id="tab-league" class="tab" role="tabpanel" hidden>
+      <h1>The Fearless effect, league-wide</h1>
+      <div id="decay"></div>
+      <div id="league-facts" class="facts"></div>
+    </section>
+  </main>
+
+  <footer>
+    Draft data: <a href="https://lol.fandom.com/">Leaguepedia</a>, CC BY-SA 3.0, fetched by <code>pipeline/fetch.py</code>. Burnlist is a fan-made prep tool, not affiliated with Riot Games. Champion names are Riot Games' trademarks. <a href="https://github.com/zerotracedev/burnlist">Source</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>92</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="CssInvalidPseudoSelector" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Invalid pseudo-selector</problem_class>
+  <description>Unknown pseudo selector 'EXTERNAL_FRAGMENT'</description>
+  <highlighted_element>EXTERNAL_FRAGMENT</highlighted_element>
+  <language>CSS</language>
+  <offset>193</offset>
+  <length>1</length>
+</problem>
+</problems>

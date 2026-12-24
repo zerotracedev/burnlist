@@ -1,0 +1,92 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tests/engine.test.mjs</file>
+  <line>31</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/engine.test.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable Top</description>
+  <highlighted_element>Top</highlighted_element>
+  <language>JavaScript</language>
+  <offset>39</offset>
+  <length>3</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>64</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable comfortDecay</description>
+  <highlighted_element>comfortDecay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>35</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>105</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable comfortDecay</description>
+  <highlighted_element>comfortDecay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>50</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>149</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;join()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>join</highlighted_element>
+  <language>JavaScript</language>
+  <offset>135</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>153</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;join()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>join</highlighted_element>
+  <language>JavaScript</language>
+  <offset>7</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>345</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable comfortDecay</description>
+  <highlighted_element>comfortDecay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>26</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>349</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable fearless</description>
+  <highlighted_element>fearless</highlighted_element>
+  <language>JavaScript</language>
+  <offset>26</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>350</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable fetched</description>
+  <highlighted_element>fetched</highlighted_element>
+  <language>JavaScript</language>
+  <offset>238</offset>
+  <length>7</length>
+</problem>
+</problems>

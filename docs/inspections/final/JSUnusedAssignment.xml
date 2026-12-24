@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>184</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnusedAssignment" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused assignment</problem_class>
+  <description>Variable initializer is redundant</description>
+  <highlighted_element>[]</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>16</offset>
+  <length>2</length>
+</problem>
+</problems>

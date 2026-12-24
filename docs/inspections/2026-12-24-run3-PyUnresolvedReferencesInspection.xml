@@ -1,0 +1,47 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tests/test_analyze.py</file>
+  <line>58</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'dict[Unknown, Unknown] | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>17</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/test_analyze.py</file>
+  <line>59</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'dict[Unknown, Unknown] | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>17</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/test_analyze.py</file>
+  <line>60</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'dict[Unknown, Unknown] | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>38</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/test_analyze.py</file>
+  <line>61</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/test_analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'dict[Unknown, Unknown] | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>17</offset>
+  <length>1</length>
+</problem>
+</problems>

@@ -1,0 +1,356 @@
+// Burnlist's page: loads the data, draws the four tabs, and keeps the draft board.
+import * as E from "./engine.js";
+
+const $ = (s, root = document) => root.querySelector(s);
+const pct = (x) => (x === null || x === undefined || Number.isNaN(x) ? "–" : `${Math.round(x * 100)}%`);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const state = { games: [], pools: {}, summary: {}, us: "Cloud9", them: null, length: 5, tab: "scout", game: 0, planToken: 0 };
+
+async function load() {
+  const [games, pools, summary] = await Promise.all(["games", "players", "summary"].map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
+  Object.assign(state, { games, pools, summary });
+  state.champs = E.champions(games);
+  const teams = E.teams(games);
+  const params = new URLSearchParams(location.hash.slice(1));
+  state.us = params.get("us") || "Cloud9";
+  state.them = params.get("vs") || teams.find((t) => t.name !== state.us)?.name;
+  state.length = Number(params.get("bo")) === 3 ? 3 : 5;
+  state.tab = params.get("tab") || "scout";
+  for (const id of ["us", "them"]) {
+    $(`#${id}`).innerHTML = teams.map((t) => `<option value="${esc(t.name)}">${esc(t.name)} (${t.games})</option>`).join("");
+  }
+  $("#us").value = state.us;
+  $("#them").value = state.them;
+  $("#length").value = String(state.length);
+  $("#us").addEventListener("change", (e) => { state.us = e.target.value; refresh(); });
+  $("#them").addEventListener("change", (e) => { state.them = e.target.value; refresh(); });
+  $("#length").addEventListener("change", (e) => { state.length = Number(e.target.value); refresh(); });
+  for (const b of document.querySelectorAll(".tabs button")) {
+    b.addEventListener("click", () => { state.tab = b.dataset.tab; refresh(); });
+  }
+  const s = summary;
+  $("#dataset").innerHTML = `${s.games} pro games, ${s.teams} teams, ${esc(s.from)} to ${esc(s.to)}: ${s.events.map(esc).join(" · ")}. Fearless check: ${s.fearless.multi_game_series} multi-game series, ${s.fearless.series_with_repeats} with a repeated champion.`;
+  setupBoard();
+  refresh();
+}
+
+function refresh() {
+  const p = new URLSearchParams({ us: state.us, vs: state.them, bo: state.length, tab: state.tab });
+  history.replaceState(null, "", `#${p}`);
+  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === state.tab));
+  for (const t of ["scout", "plan", "board", "league"]) $(`#tab-${t}`).hidden = t !== state.tab;
+  if (state.us === state.them) {
+    $(`#tab-${state.tab}`).querySelector("h1").textContent = "Pick two different teams";
+    return;
+  }
+  ({ scout: renderScout, plan: renderPlan, board: renderBoard, league: renderLeague })[state.tab]();
+}
+
+// ---------------------------------------------------------------------------------
+// Scout
+
+function renderScout() {
+  const { games, pools, them } = state;
+  const t = E.tendencies(games, them);
+  const ros = E.roster(games, them);
+  const top = E.comfortTop(pools, them);
+  $("#scout-title").textContent = `Scouting ${them}`;
+  $("#scout-record").textContent = `${t.games} games in ${t.series} series, ${t.wins}–${t.games - t.wins} · blue ${t.blue.wins}–${t.blue.games - t.blue.wins}, red ${t.red.wins}–${t.red.games - t.red.wins} · ${t.from} to ${t.to}`;
+  // Insights: each a sentence with the games it rests on.
+  const shift = E.fearlessShift(games, pools, them);
+  const g1 = shift.find((r) => r.game === 1);
+  const late = shift.filter((r) => r.game >= 3).reduce((a, r) => ({ comfort: a.comfort + r.comfort, picks: a.picks + r.picks }), { comfort: 0, picks: 0 });
+  const leagueLate = state.summary.comfortDecay.filter((r) => r.game >= 3).reduce((a, r) => ({ c: a.c + r.comfortPicks, n: a.n + r.picks }), { c: 0, n: 0 });
+  const depth = E.ROLES.map((role) => {
+    const p = E.pool(pools, them, role, ros[role]);
+    return { role, player: ros[role], p, deep: p.filter((c) => c.games >= 2).length, games: p.reduce((s, c) => s + c.games, 0) };
+  }).filter((d) => d.player);
+  const thin = [...depth].sort((a, b) => a.deep - b.deep || b.games - a.games)[0];
+  const cards = [];
+  if (t.firstPickBlue[0]) {
+    cards.push({ big: t.firstPickBlue[0].key, text: `is their most common blue-side first pick`, ev: `${t.firstPickBlue[0].n} of ${t.blue.games} blue games${t.firstPickBlue[1] ? `; next ${t.firstPickBlue[1].key} (${t.firstPickBlue[1].n})` : ""}` });
+  }
+  if (t.bansAgainst[0]) {
+    cards.push({ big: t.bansAgainst[0].key, text: `is what opponents ban against them most`, ev: `${t.bansAgainst[0].n} of ${t.games} games · ${t.bansAgainst.slice(1, 3).map((b) => `${b.key} ${b.n}`).join(", ")}` });
+  }
+  if (t.phase1Bans[0]) {
+    cards.push({ big: t.phase1Bans[0].key, text: `is their go-to first-phase ban`, ev: `${t.phase1Bans[0].n} of ${t.games} games · then ${t.phase1Bans.slice(1, 3).map((b) => `${b.key} ${b.n}`).join(", ")}` });
+  }
+  if (g1 && late.picks) {
+    cards.push({ big: `${pct(g1.share)} → ${pct(late.comfort / late.picks)}`, text: `of their picks are comfort picks in game 1 vs games 3–5`, ev: `${g1.comfort}/${g1.picks} vs ${late.comfort}/${late.picks} picks · league in games 3–5: ${pct(leagueLate.c / leagueLate.n)}` });
+  }
+  if (thin) {
+    cards.push({ big: E.shortName(thin.player), text: `(${thin.role}) has the thinnest pool`, ev: `${thin.deep} champions with 2+ games, out of ${thin.games} games · top: ${thin.p.slice(0, 3).map((c) => `${c.champ} ${c.games}`).join(", ")}` });
+  }
+  $("#insights").innerHTML = cards.map((c) => `<article class="card"><p class="big">${esc(c.big)}</p><p>${esc(c.text)}</p><p class="ev">${esc(c.ev)}</p></article>`).join("");
+  // Pools
+  $("#pools").innerHTML = depth.map((d) => {
+    const max = d.p[0]?.games || 1;
+    return `<div class="pool"><h3><span>${esc(d.role)}</span>${esc(E.shortName(d.player))}</h3>
+      <p class="muted">${d.games} games · ${d.p.length} champions · ${d.deep} with 2+</p>
+      <ol>${d.p.slice(0, 8).map((c) => `<li class="${top[d.role].includes(c.champ) ? "star" : ""}"><span class="name">${esc(c.champ)}</span><span class="barwrap"><span class="bar" style="width:${(c.games / max) * 100}%"></span></span><span class="num">${c.games}<small>${c.wins}W</small></span></li>`).join("")}</ol></div>`;
+  }).join("");
+  // Priority tables
+  const table = (title, rows, of) => `<table><caption>${esc(title)}</caption><tbody>${rows.slice(0, 6).map((r) => `<tr><td>${esc(r.key)}</td><td class="num">${r.n}</td><td class="num muted">${pct(r.n / of)}</td></tr>`).join("")}</tbody></table>`;
+  $("#priority").innerHTML = [
+    table(`First pick on blue (${t.blue.games})`, t.firstPickBlue, t.blue.games),
+    table(`Their bans, phase 1 (${t.games})`, t.phase1Bans, t.games),
+    table(`Their bans, phase 2 (${t.games})`, t.phase2Bans, t.games),
+    table(`Banned against them (${t.games})`, t.bansAgainst, t.games),
+    table(`Most picked (${t.games})`, t.picks, t.games),
+    table(`Role of their first pick (${t.games})`, t.firstRolePicked, t.games),
+  ].join("");
+  // Fearless shift chart: team vs league.
+  const league = Object.fromEntries(state.summary.comfortDecay.map((r) => [r.game, r.share]));
+  $("#shift").innerHTML = bars(shift.map((r) => ({ label: `G${r.game}`, a: r.share, b: league[r.game], n: r.picks / 5 })), them, "League");
+  // Macro
+  const list = E.teamGames(games, them);
+  const avg = (f) => { const v = list.map(f).filter((x) => typeof x === "number"); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const m = (side) => (x) => x.g.macro[side === "us" ? x.side : x.other];
+  const row = (label, key, digits = 1) => `<tr><td>${label}</td><td class="num">${fmt(avg((x) => m("us")(x)[key]), digits)}</td><td class="num muted">${fmt(avg((x) => m("them")(x)[key]), digits)}</td></tr>`;
+  $("#macro").innerHTML = `<table class="macro"><thead><tr><th></th><th>${esc(them)}</th><th>Opponents</th></tr></thead><tbody>
+    ${row("Dragons", "dragons")}${row("Void grubs", "grubs")}${row("Rift heralds", "heralds")}${row("Barons", "barons")}${row("Towers", "towers")}${row("Kills", "kills")}
+    <tr><td>Game length</td><td class="num">${fmt(avg((x) => x.g.minutes), 1)} min</td><td></td></tr></tbody></table>`;
+}
+
+function fmt(x, d = 1) {
+  return x === null ? "–" : x.toFixed(d);
+}
+
+function bars(rows, aLabel, bLabel) {
+  const w = 460, h = 190, pad = 28, bw = (w - pad * 2) / rows.length;
+  const y = (v) => h - 24 - (v || 0) * (h - 48);
+  let svg = `<svg viewBox="0 0 ${w} ${h}" class="chart" role="img" aria-label="${esc(aLabel)} versus ${esc(bLabel)} by game">`;
+  for (const t of [0, 0.25, 0.5]) svg += `<line x1="${pad}" x2="${w - 8}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="2" y="${y(t) + 4}" class="axis">${t * 100}%</text>`;
+  rows.forEach((r, i) => {
+    const x = pad + i * bw + 6;
+    const bwid = (bw - 16) / 2;
+    if (r.a !== null && r.a !== undefined) svg += `<rect x="${x}" y="${y(r.a)}" width="${bwid}" height="${y(0) - y(r.a)}" class="a"/><text x="${x + bwid / 2}" y="${y(r.a) - 4}" class="val">${pct(r.a)}</text>`;
+    if (r.b !== null && r.b !== undefined) svg += `<rect x="${x + bwid + 2}" y="${y(r.b)}" width="${bwid}" height="${y(0) - y(r.b)}" class="b"/>`;
+    svg += `<text x="${x + bwid}" y="${h - 8}" class="axis mid">${r.label}${r.n !== undefined ? ` · ${Math.round(r.n)}g` : ""}</text>`;
+  });
+  svg += `</svg><p class="legend"><span class="key a"></span>${esc(aLabel)} <span class="key b"></span>${esc(bLabel)}</p>`;
+  return svg;
+}
+
+// ---------------------------------------------------------------------------------
+// Series plan
+
+function renderPlan() {
+  const { games, pools, us, them, length } = state;
+  $("#plan-title").textContent = `${us} vs ${them}, Bo${length}`;
+  const token = ++state.planToken;
+  const runs = 1500;
+  $("#plan-runs").textContent = `${runs} simulated series.`;
+  const forecast = E.simulateSeries({ games, pools, us, them, length, runs });
+  const ros = E.roster(games, them);
+  const heat = (v) => `background: color-mix(in srgb, var(--hot) ${Math.round(v * 140)}%, var(--panel))`;
+  $("#forecast").innerHTML = `<table class="forecast"><thead><tr><th>${esc(them)}</th>${forecast.map((g) => `<th>Game ${g.game}</th>`).join("")}</tr></thead><tbody>
+    ${E.ROLES.map((role) => `<tr><th><small>${role}</small>${esc(E.shortName(ros[role] || "?"))}</th>${forecast.map((g) => {
+      const c = g.roles[role];
+      return `<td style="${heat(c.comfort)}"><strong>${pct(c.comfort)}</strong><span class="likely">${c.likely.map((l) => `${esc(l.champ)} ${pct(l.p)}`).join("<br>")}</span>${c.offPool > 0.25 ? `<em>${pct(c.offPool)} off-pool</em>` : ""}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table>
+    <p class="muted">Each cell: chance of a top-3 comfort pick for that role, then the most likely picks. "Off-pool" is the chance the player ends up on a champion they haven't played in this sample.</p>`;
+  $("#deny").innerHTML = `<p class="muted">Simulating each deny pick…</p>`;
+  setTimeout(() => {
+    if (token !== state.planToken) return;
+    const d = E.denyPicks({ games, pools, us, them, length, runs: 700 });
+    if (!d.picks.length) {
+      $("#deny").innerHTML = `<p class="muted">No overlap: none of ${esc(them)}'s top-3 comfort champions is in our current players' pools.</p>`;
+      return;
+    }
+    const ourRos = E.roster(games, us);
+    $("#deny").innerHTML = `<table class="deny"><thead><tr><th>Pick in G1</th><th>Role</th><th>Our player</th><th>Their games on it</th><th>Their comfort in that role, G2–G${length}</th></tr></thead><tbody>
+      ${d.picks.slice(0, 8).map((p) => `<tr><td><strong>${esc(p.champ)}</strong></td><td>${p.role}</td><td>${esc(E.shortName(p.ourPlayer))} <span class="muted">${p.ourGames} games, ${p.ourWins}W</span></td><td class="num">${p.theirGames}</td><td><span class="drop">${pct(p.before)} → ${pct(p.after)}</span></td></tr>`).join("")}
+      </tbody></table>
+      <p class="callout">Best deny: <strong>${esc(d.picks[0].champ)}</strong>. ${esc(E.shortName(ourRos[d.picks[0].role]))} has ${d.picks[0].ourGames} games on it, and ${esc(them)} played it ${d.picks[0].theirGames} times in ${d.picks[0].role.toLowerCase()}. Taking it in game 1 burns it for the series: their ${d.picks[0].role.toLowerCase()} comfort-pick chance in games 2–${length} falls from ${pct(d.picks[0].before)} to ${pct(d.picks[0].after)}.</p>`;
+  }, 30);
+}
+
+// ---------------------------------------------------------------------------------
+// Draft board
+
+function blankGame() {
+  return { ourSide: "blue", steps: [] };
+}
+
+function boardKey() {
+  return `burnlist.board.${state.us}.${state.them}`;
+}
+
+function series() {
+  if (!state.board || state.board.key !== boardKey()) {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(boardKey()) || "[]") || []; } catch { saved = []; }
+    state.board = { key: boardKey(), games: Array.isArray(saved) && saved.length === 5 ? saved : Array.from({ length: 5 }, blankGame) };
+    state.game = 0;
+  }
+  return state.board.games;
+}
+
+function saveBoard() {
+  try { localStorage.setItem(boardKey(), JSON.stringify(state.board.games)); } catch { /* storage full or off */ }
+}
+
+/** A game's board as bans/picks per side, from its ordered steps. */
+function boardGame(g) {
+  const out = { bans: { blue: Array(5).fill(null), red: Array(5).fill(null) }, picks: { blue: Array(5).fill(null), red: Array(5).fill(null) } };
+  g.steps.forEach((champ, i) => {
+    const [side, kind, slot] = E.DRAFT_ORDER[i];
+    out[kind === "ban" ? "bans" : "picks"][side][slot] = champ;
+  });
+  return out;
+}
+
+function setupBoard() {
+  $("#search").addEventListener("input", renderBoard);
+  $("#our-side").addEventListener("change", (e) => { series()[state.game].ourSide = e.target.value; saveBoard(); renderBoard(); });
+  $("#undo").addEventListener("click", () => { series()[state.game].steps.pop(); saveBoard(); renderBoard(); });
+  $("#reset-game").addEventListener("click", () => { series()[state.game] = blankGame(); saveBoard(); renderBoard(); });
+  $("#export").addEventListener("click", async () => {
+    const text = seriesNotes();
+    try { await navigator.clipboard.writeText(text); $("#export").textContent = "Copied"; } catch { $("#export").textContent = "Copy failed"; }
+    setTimeout(() => { $("#export").textContent = "Copy series notes"; }, 1500);
+  });
+}
+
+function burnedBefore(gameIndex) {
+  const games = series();
+  const out = new Map();
+  for (let i = 0; i < gameIndex; i++) {
+    const b = boardGame(games[i]);
+    for (const side of ["blue", "red"]) {
+      const team = side === games[i].ourSide ? state.us : state.them;
+      for (const c of b.picks[side]) if (c) out.set(c, { game: i + 1, team });
+    }
+  }
+  return out;
+}
+
+function renderBoard() {
+  const games = series().slice(0, state.length);
+  if (state.game >= state.length) state.game = 0;
+  const g = games[state.game];
+  const b = boardGame(g);
+  const burned = burnedBefore(state.game);
+  const used = new Set([...b.bans.blue, ...b.bans.red, ...b.picks.blue, ...b.picks.red].filter(Boolean));
+  const side = (s) => (s === g.ourSide ? state.us : state.them);
+  $("#our-side").value = g.ourSide;
+  $("#game-tabs").innerHTML = games.map((x, i) => `<button type="button" data-g="${i}" aria-pressed="${i === state.game ? "true" : "false"}">G${i + 1}<small>${x.steps.length}/20</small></button>`).join("");
+  for (const btn of document.querySelectorAll("#game-tabs button")) btn.addEventListener("click", () => { state.game = Number(btn.dataset.g); renderBoard(); });
+  const step = g.steps.length;
+  const next = E.DRAFT_ORDER[step];
+  const slot = (s, kind, i) => {
+    const champ = b[kind === "ban" ? "bans" : "picks"][s][i];
+    const idx = E.DRAFT_ORDER.findIndex(([ss, kk, ii]) => ss === s && kk === kind && ii === i);
+    const isNext = idx === step;
+    return `<li class="${kind} ${isNext ? "next" : ""} ${champ ? "full" : ""}"><span class="step">${idx + 1}</span>${champ ? esc(champ) : isNext ? "← choose" : ""}</li>`;
+  };
+  $("#draft").innerHTML = ["blue", "red"].map((s) => `<div class="side ${s}"><h3>${esc(side(s))} <small>${s}</small></h3>
+    <ol class="bans">${[0, 1, 2, 3, 4].map((i) => slot(s, "ban", i)).join("")}</ol>
+    <ol class="picks">${[0, 1, 2, 3, 4].map((i) => slot(s, "pick", i)).join("")}</ol></div>`).join("")
+    + `<div class="burned"><h3>Burned before G${state.game + 1} <small>${burned.size}</small></h3><p>${[...burned.entries()].map(([c, w]) => `<span class="chip ${w.team === state.us ? "ours" : "theirs"}" title="G${w.game}, ${esc(w.team)}">${esc(c)}</span>`).join("") || '<span class="muted">Nothing yet. Picks from earlier games land here.</span>'}</p></div>`;
+  // Champion grid
+  const q = $("#search").value.trim().toLowerCase();
+  $("#champ-grid").innerHTML = state.champs.filter((c) => !q || c.toLowerCase().includes(q)).map((c) => {
+    const lock = burned.get(c);
+    const off = lock || used.has(c);
+    return `<button type="button" data-c="${esc(c)}" ${off || !next ? "disabled" : ""} class="${lock ? "lock" : used.has(c) ? "used" : ""}" title="${lock ? `Burned: picked in G${lock.game} by ${esc(lock.team)}` : ""}">${esc(c)}</button>`;
+  }).join("");
+  for (const btn of document.querySelectorAll("#champ-grid button:not([disabled])")) {
+    btn.addEventListener("click", () => { g.steps.push(btn.dataset.c); saveBoard(); $("#search").value = ""; renderBoard(); });
+  }
+  renderAdvice(g, b, burned, used, next);
+}
+
+function renderAdvice(g, b, burned, used, next) {
+  const { games, pools, us, them } = state;
+  const gone = new Set([...burned.keys(), ...used]);
+  if (!next) {
+    $("#advice").innerHTML = `<h3>Draft complete</h3><p class="muted">Go to the next game: everything picked here is burned there.</p>`;
+    return;
+  }
+  const [side, kind] = next;
+  const team = side === g.ourSide ? us : them;
+  const theirSide = g.ourSide === "blue" ? "red" : "blue";
+  const theirRolesLeft = openRoles(b.picks[theirSide], them);
+  let html = `<h3>Step ${g.steps.length + 1}: ${esc(team)} ${kind}s</h3>`;
+  const predicted = theirRolesLeft.flatMap((role) => E.predictPicks(games, pools, them, role, gone, 3).map((p) => ({ ...p, role })))
+    .sort((a, b2) => b2.p - a.p).slice(0, 6);
+  if (team === them) {
+    html += `<p class="muted">Most likely from ${esc(them)} for roles still open (${theirRolesLeft.join(", ") || "none"}):</p>`;
+    html += list(predicted.map((p) => `${esc(p.champ)} <span class="muted">${p.role}</span><span class="num">${pct(p.p)}</span>`));
+  } else if (kind === "ban") {
+    html += `<p class="muted">Their likely picks that are still open, best ban targets first:</p>`;
+    html += list(predicted.map((p) => `${esc(p.champ)} <span class="muted">${p.role}</span><span class="num">${pct(p.p)}</span>`));
+  } else {
+    const top = E.comfortTop(pools, them);
+    const ros = E.roster(games, us);
+    const ourRolesLeft = openRoles(b.picks[g.ourSide], us);
+    const deny = ourRolesLeft.flatMap((role) => E.pool(pools, us, role, ros[role])
+      .filter((c) => top[role].includes(c.champ) && !gone.has(c.champ))
+      .map((c) => ({ ...c, role })));
+    html += `<p class="muted">Deny picks still open: we play them, they rely on them, and a pick burns them for the series.</p>`;
+    html += deny.length ? list(deny.map((c) => `${esc(c.champ)} <span class="muted">${c.role} · ${esc(E.shortName(ros[c.role]))} ${c.games}g</span>`)) : `<p class="muted">None left.</p>`;
+    html += `<p class="muted">Our comfort still available:</p>`;
+    html += list(ourRolesLeft.map((role) => {
+      const left = E.pool(pools, us, role, ros[role]).filter((c) => !gone.has(c.champ)).slice(0, 3);
+      return `<span class="muted">${role}</span> ${left.map((c) => esc(c.champ)).join(", ") || "<em>pool empty</em>"}`;
+    }));
+  }
+  $("#advice").innerHTML = html;
+}
+
+/** Roles a team hasn't filled yet, guessing each pick's role from that team's pools. */
+function openRoles(picks, team) {
+  const left = new Set(E.ROLES);
+  for (const champ of picks.filter(Boolean)) {
+    let best = null;
+    let bestGames = -1;
+    for (const role of left) {
+      const n = Object.values(state.pools?.[team]?.[role] || {}).reduce((s, ch) => s + (ch[champ]?.games || 0), 0);
+      if (n > bestGames) { best = role; bestGames = n; }
+    }
+    if (best) left.delete(best);
+  }
+  return [...left];
+}
+
+function list(items) {
+  return `<ol class="advice-list">${items.map((x) => `<li>${x}</li>`).join("")}</ol>`;
+}
+
+function seriesNotes() {
+  const lines = [`${state.us} vs ${state.them} (Bo${state.length}) — Burnlist notes`];
+  series().slice(0, state.length).forEach((g, i) => {
+    if (!g.steps.length) return;
+    const b = boardGame(g);
+    const theirs = g.ourSide === "blue" ? "red" : "blue";
+    lines.push(`\nG${i + 1} (${state.us} ${g.ourSide})`);
+    lines.push(`  Our bans: ${b.bans[g.ourSide].filter(Boolean).join(", ")}`);
+    lines.push(`  Their bans: ${b.bans[theirs].filter(Boolean).join(", ")}`);
+    lines.push(`  Our picks: ${b.picks[g.ourSide].filter(Boolean).join(", ")}`);
+    lines.push(`  Their picks: ${b.picks[theirs].filter(Boolean).join(", ")}`);
+  });
+  const burned = burnedBefore(state.length);
+  lines.push(`\nBurned for the rest of the series: ${[...burned.keys()].join(", ") || "none"}`);
+  return lines.join("\n");
+}
+
+// ---------------------------------------------------------------------------------
+// League
+
+function renderLeague() {
+  const d = state.summary.comfortDecay;
+  $("#decay").innerHTML = `<p class="lede">Across ${state.summary.games} games, the share of picks that are a team's top-3 comfort champion for the role falls with every game of a Fearless series:</p>`
+    + bars(d.map((r) => ({ label: `G${r.game}`, a: r.share, b: null, n: r.picks / 10 })), "All teams", "")
+    + `<table class="decay"><thead><tr><th>Game</th><th>Comfort picks</th><th>All picks</th><th>Share</th></tr></thead><tbody>${d.map((r) => `<tr><td>G${r.game}</td><td class="num">${r.comfortPicks}</td><td class="num">${r.picks}</td><td class="num">${pct(r.share)}</td></tr>`).join("")}</tbody></table>`;
+  const f = state.summary.fearless;
+  $("#league-facts").innerHTML = `<p><strong>${f.series_with_repeats}</strong> of ${f.multi_game_series} multi-game series in the sample repeat a champion, which confirms these events used Fearless Draft. Data fetched ${esc(state.summary.fetched)} from Leaguepedia.</p>
+    <p>Why it matters for prep: by game 3, most picks come from outside a team's comfort zone. The deeper team wins the late games, and a champion you take away in the first game stays taken.</p>`;
+}
+
+load().catch((error) => {
+  document.querySelector("main").innerHTML = `<p class="error">Couldn't load the data: ${esc(error.message)}</p>`;
+});

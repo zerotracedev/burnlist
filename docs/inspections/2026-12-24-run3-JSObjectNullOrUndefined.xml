@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>186</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSObjectNullOrUndefined" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object is 'null' or 'undefined'</problem_class>
+  <description>saved is possibly null</description>
+  <highlighted_element>saved</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>68</offset>
+  <length>5</length>
+</problem>
+</problems>
