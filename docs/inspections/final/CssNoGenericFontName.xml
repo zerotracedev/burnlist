@@ -12,7 +12,7 @@
   <length>24</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>49</line>
+  <line>51</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
@@ -23,7 +23,7 @@
   <length>24</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>93</line>
+  <line>95</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
@@ -34,52 +34,7 @@
   <length>24</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>100</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
-  <description>Font property font-family does not have generic default</description>
-  <highlighted_element>font-family: var(--mono)</highlighted_element>
-  <language>CSS</language>
-  <offset>65</offset>
-  <length>24</length>
-</problem>
-<problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>22</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
-  <description>Font property font-family does not have generic default</description>
-  <highlighted_element>font-family: var(--mono)</highlighted_element>
-  <language>CSS</language>
-  <offset>7</offset>
-  <length>24</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>49</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
-  <description>Font property font-family does not have generic default</description>
-  <highlighted_element>font-family: var(--mono)</highlighted_element>
-  <language>CSS</language>
-  <offset>50</offset>
-  <length>24</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>93</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
-  <description>Font property font-family does not have generic default</description>
-  <highlighted_element>font-family: var(--mono)</highlighted_element>
-  <language>CSS</language>
-  <offset>8</offset>
-  <length>24</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>100</line>
+  <line>102</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>

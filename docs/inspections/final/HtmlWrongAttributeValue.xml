@@ -1,7 +1,7 @@
 <problems is_local_tool="true">
 <problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>240</line>
+  <line>282</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="HtmlWrongAttributeValue" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Wrong attribute value</problem_class>

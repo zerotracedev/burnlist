@@ -1,30 +1,7 @@
 <problems is_local_tool="true">
 <problem>
-  <file>file://$PROJECT_DIR$/web/js/engine.js</file>
-  <line>114</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/engine.js" />
-  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
-  <description>&lt;html&gt;Argument type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;{&amp;#32;[p:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;string&lt;/span&gt;&lt;span style=&quot;&quot;&gt;]:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&amp;#32;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&amp;#32;|&amp;#32;ArrayLike&amp;lt;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;&quot;&gt;ArrayLike&amp;lt;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
-  <highlighted_element>champs</highlighted_element>
-  <language>ECMAScript 6</language>
-  <offset>46</offset>
-  <length>6</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/js/engine.js</file>
-  <line>174</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/engine.js" />
-  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
-  <description>&lt;html&gt;Argument type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;{&amp;#32;[p:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;string&lt;/span&gt;&lt;span style=&quot;&quot;&gt;]:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&amp;#32;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&amp;#32;|&amp;#32;ArrayLike&amp;lt;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;&quot;&gt;ArrayLike&amp;lt;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
-  <highlighted_element>champs</highlighted_element>
-  <language>ECMAScript 6</language>
-  <offset>44</offset>
-  <length>6</length>
-</problem>
-<problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>39</line>
+  <line>40</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>

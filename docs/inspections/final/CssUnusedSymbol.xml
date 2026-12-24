@@ -1,7 +1,7 @@
 <problems>
 <problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>58</line>
+  <line>60</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -13,7 +13,7 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>74</line>
+  <line>76</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -25,31 +25,31 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>75</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector axis is never used</description>
-  <highlighted_element>.axis</highlighted_element>
-  <language>CSS</language>
-  <offset>7</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>76</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector axis is never used</description>
-  <highlighted_element>.axis</highlighted_element>
-  <language>CSS</language>
-  <offset>7</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
   <line>77</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector axis is never used</description>
+  <highlighted_element>.axis</highlighted_element>
+  <language>CSS</language>
+  <offset>7</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/styles.css</file>
+  <line>78</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector axis is never used</description>
+  <highlighted_element>.axis</highlighted_element>
+  <language>CSS</language>
+  <offset>7</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/styles.css</file>
+  <line>79</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -61,7 +61,7 @@
   <length>4</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>90</line>
+  <line>92</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -73,79 +73,7 @@
   <length>7</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>103</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector side is never used</description>
-  <highlighted_element>.side</highlighted_element>
-  <language>CSS</language>
-  <offset>7</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>104</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector side is never used</description>
-  <highlighted_element>.side</highlighted_element>
-  <language>CSS</language>
-  <offset>7</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>104</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector blue is never used</description>
-  <highlighted_element>.blue</highlighted_element>
-  <language>CSS</language>
-  <offset>12</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>105</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector side is never used</description>
-  <highlighted_element>.side</highlighted_element>
-  <language>CSS</language>
-  <offset>7</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>112</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector ban is never used</description>
-  <highlighted_element>.ban</highlighted_element>
-  <language>CSS</language>
-  <offset>9</offset>
-  <length>4</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>113</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector ban is never used</description>
-  <highlighted_element>.ban</highlighted_element>
-  <language>CSS</language>
-  <offset>9</offset>
-  <length>4</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>113</line>
+  <line>115</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -157,19 +85,7 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>114</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
-  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
-  <hints />
-  <description>Selector pick is never used</description>
-  <highlighted_element>.pick</highlighted_element>
-  <language>CSS</language>
-  <offset>9</offset>
-  <length>5</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>114</line>
+  <line>116</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -181,7 +97,7 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>115</line>
+  <line>117</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -193,7 +109,7 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>116</line>
+  <line>118</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -205,7 +121,7 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>119</line>
+  <line>121</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -217,7 +133,7 @@
   <length>5</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>120</line>
+  <line>122</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
@@ -229,7 +145,7 @@
   <length>7</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/styles.css</file>
-  <line>126</line>
+  <line>128</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/styles.css" />
   <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>

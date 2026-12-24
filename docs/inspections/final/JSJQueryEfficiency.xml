@@ -1,7 +1,7 @@
 <problems is_local_tool="true">
 <problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>23</line>
+  <line>24</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
@@ -10,17 +10,6 @@
   <language>ECMAScript 6</language>
   <offset>2</offset>
   <length>8</length>
-</problem><problem>
-  <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>24</line>
-  <module>burnlist</module>
-  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
-  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
-  <description>Duplicated jQuery selector</description>
-  <highlighted_element>$(&quot;#them&quot;)</highlighted_element>
-  <language>ECMAScript 6</language>
-  <offset>2</offset>
-  <length>10</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
   <line>25</line>
@@ -28,13 +17,24 @@
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
   <description>Duplicated jQuery selector</description>
+  <highlighted_element>$(&quot;#them&quot;)</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>2</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>26</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
   <highlighted_element>$(&quot;#length&quot;)</highlighted_element>
   <language>ECMAScript 6</language>
   <offset>2</offset>
   <length>12</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>26</line>
+  <line>27</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
@@ -45,7 +45,7 @@
   <length>8</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>27</line>
+  <line>28</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
@@ -56,7 +56,7 @@
   <length>10</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>28</line>
+  <line>29</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
@@ -67,7 +67,7 @@
   <length>12</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>164</line>
+  <line>206</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
@@ -78,7 +78,7 @@
   <length>10</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>302</line>
+  <line>344</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>

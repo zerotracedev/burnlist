@@ -1,6 +1,50 @@
 <problems is_local_tool="true">
 <problem>
   <file>file://$PROJECT_DIR$/tests/engine.test.mjs</file>
+  <line>10</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/engine.test.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>28</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/engine.test.mjs</file>
+  <line>10</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/engine.test.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>94</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/engine.test.mjs</file>
+  <line>18</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/engine.test.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>15</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/engine.test.mjs</file>
+  <line>19</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/engine.test.mjs" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>13</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/engine.test.mjs</file>
   <line>31</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/engine.test.mjs" />
@@ -12,8 +56,31 @@
   <length>3</length>
 </problem>
 <problem>
+  <file>file://$PROJECT_DIR$/web/js/engine.js</file>
+  <line>228</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/engine.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>22</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/engine.js</file>
+  <line>276</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/engine.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>18</offset>
+  <length>11</length>
+</problem>
+<problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>64</line>
+  <line>65</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -24,7 +91,18 @@
   <length>12</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>105</line>
+  <line>106</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>&lt;html&gt;Unresolved function or method &lt;code&gt;&lt;span style=&quot;&quot;&gt;fromEntries()&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>fromEntries</highlighted_element>
+  <language>JavaScript</language>
+  <offset>24</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>106</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -35,7 +113,7 @@
   <length>12</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>149</line>
+  <line>188</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -46,7 +124,7 @@
   <length>4</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>153</line>
+  <line>192</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -57,7 +135,7 @@
   <length>4</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>345</line>
+  <line>387</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -68,7 +146,7 @@
   <length>12</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>349</line>
+  <line>391</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -79,7 +157,7 @@
   <length>8</length>
 </problem><problem>
   <file>file://$PROJECT_DIR$/web/js/app.js</file>
-  <line>350</line>
+  <line>392</line>
   <module>burnlist</module>
   <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
   <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
@@ -88,5 +166,16 @@
   <language>JavaScript</language>
   <offset>238</offset>
   <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>394</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable winModel</description>
+  <highlighted_element>winModel</highlighted_element>
+  <language>JavaScript</language>
+  <offset>26</offset>
+  <length>8</length>
 </problem>
 </problems>
