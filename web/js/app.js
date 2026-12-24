@@ -3,6 +3,7 @@ import * as E from "./engine.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const pct = (x) => (x === null || x === undefined || Number.isNaN(x) ? "–" : `${Math.round(x * 100)}%`);
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const state = { games: [], pools: {}, summary: {}, us: "Cloud9", them: null, length: 5, tab: "scout", game: 0, planToken: 0 };
@@ -162,9 +163,9 @@ function renderPlan() {
     }
     const ourRos = E.roster(games, us);
     $("#deny").innerHTML = `<table class="deny"><thead><tr><th>Pick in G1</th><th>Role</th><th>Our player</th><th>Their games on it</th><th>Their comfort in that role, G2–G${length}</th></tr></thead><tbody>
-      ${d.picks.slice(0, 8).map((p) => `<tr><td><strong>${esc(p.champ)}</strong></td><td>${p.role}</td><td>${esc(E.shortName(p.ourPlayer))} <span class="muted">${p.ourGames} games, ${p.ourWins}W</span></td><td class="num">${p.theirGames}</td><td><span class="drop">${pct(p.before)} → ${pct(p.after)}</span></td></tr>`).join("")}
+      ${d.picks.slice(0, 8).map((p) => `<tr><td><strong>${esc(p.champ)}</strong></td><td>${p.role}</td><td>${esc(E.shortName(p.ourPlayer))} <span class="muted">${plural(p.ourGames, "game")}, ${p.ourWins}W</span></td><td class="num">${p.theirGames}</td><td><span class="drop">${pct(p.before)} → ${pct(p.after)}</span></td></tr>`).join("")}
       </tbody></table>
-      <p class="callout">Best deny: <strong>${esc(d.picks[0].champ)}</strong>. ${esc(E.shortName(ourRos[d.picks[0].role]))} has ${d.picks[0].ourGames} games on it, and ${esc(them)} played it ${d.picks[0].theirGames} times in ${d.picks[0].role.toLowerCase()}. Taking it in game 1 burns it for the series: their ${d.picks[0].role.toLowerCase()} comfort-pick chance in games 2–${length} falls from ${pct(d.picks[0].before)} to ${pct(d.picks[0].after)}.</p>`;
+      <p class="callout">Best deny: <strong>${esc(d.picks[0].champ)}</strong>. ${esc(E.shortName(ourRos[d.picks[0].role]))} has ${plural(d.picks[0].ourGames, "game")} on it, and ${esc(them)} played it ${plural(d.picks[0].theirGames, "time")} in ${d.picks[0].role.toLowerCase()}. Taking it in game 1 burns it for the series: their ${d.picks[0].role.toLowerCase()} comfort-pick chance in games 2–${length} falls from ${pct(d.picks[0].before)} to ${pct(d.picks[0].after)}.</p>`;
   }, 30);
 }
 
