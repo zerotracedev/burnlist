@@ -138,6 +138,44 @@ function bars(rows, aLabel, bLabel) {
 // ---------------------------------------------------------------------------------
 // Series plan
 
+/** "How to win the draft": a few actions for us, each backed by a record from the data. */
+function renderGamePlan(forecast, deny) {
+  const { games, them, length } = state;
+  const t = E.tendencies(games, them);
+  const rec = (w, n) => `${w}–${n - w}`;
+  const cards = [];
+  const bans = E.banTargets(games, them).filter((c) => c.lift > 0.05);
+  if (bans.length) {
+    const b = bans[0];
+    cards.push({ tag: "Ban", big: b.champ, text: `${them} are ${rec(b.wins, b.games)} with it and ${rec(b.withoutWins, b.withoutGames)} without it.`,
+      ev: `${b.role} · banned in ${b.banned} of ${t.games} of their games${bans[1] ? ` · next: ${bans.slice(1, 3).map((x) => `${x.champ} ${rec(x.wins, x.games)}`).join(", ")}` : ""}` });
+  }
+  if (deny) {
+    cards.push({ tag: "Deny in G1", big: deny.champ, text: `${E.shortName(deny.ourPlayer)} plays it (${plural(deny.ourGames, "game")}); taking it burns it for ${them} all series.`,
+      ev: `their ${deny.role.toLowerCase()} comfort in G2–G${length}: ${pct(deny.before)} → ${pct(deny.after)}` });
+  } else {
+    cards.push({ tag: "Deny in G1", big: "…", text: "Simulating deny picks.", ev: "" });
+  }
+  const last = forecast[forecast.length - 1];
+  const drop = E.ROLES.map((role) => ({ role, from: forecast[0].roles[role].comfort, to: last.roles[role].comfort }))
+    .sort((a, b) => (b.from - b.to) - (a.from - a.to))[0];
+  const ros = E.roster(games, them);
+  cards.push({ tag: "Go long", big: `${E.shortName(ros[drop.role] || drop.role)}`, text: `${drop.role}: comfort falls from ${pct(drop.from)} in game 1 to ${pct(drop.to)} in game ${last.game}. Draft at that role in games 4 and 5, where they are least comfortable.`,
+    ev: `from the series forecast, ${forecast.length} games` });
+  if (t.phase1Bans[0]) {
+    cards.push({ tag: "Expect banned", big: t.phase1Bans[0].key, text: `Their go-to first-phase ban. Don't build game 1 around it.`,
+      ev: `${t.phase1Bans[0].n} of ${t.games} games · then ${t.phase1Bans.slice(1, 3).map((b) => `${b.key} ${b.n}`).join(", ")}` });
+  }
+  const bw = t.blue.games ? t.blue.wins / t.blue.games : 0;
+  const rw = t.red.games ? t.red.wins / t.red.games : 0;
+  if (t.blue.games >= 5 && t.red.games >= 5 && Math.abs(bw - rw) >= 0.08) {
+    const weak = bw < rw ? "blue" : "red";
+    cards.push({ tag: "Side", big: `Put them on ${weak}`, text: `${them} are ${rec(t[weak].wins, t[weak].games)} on ${weak} and ${rec(t[weak === "blue" ? "red" : "blue"].wins, t[weak === "blue" ? "red" : "blue"].games)} on the other side.`,
+      ev: `${t.blue.games} blue games, ${t.red.games} red games` });
+  }
+  $("#gameplan").innerHTML = cards.map((c) => `<article class="card"><p class="tag">${esc(c.tag)}</p><p class="big">${esc(c.big)}</p><p>${esc(c.text)}</p><p class="ev">${esc(c.ev)}</p></article>`).join("");
+}
+
 function renderPlan() {
   const { games, pools, us, them, length } = state;
   $("#plan-title").textContent = `${us} vs ${them}, Bo${length}`;
@@ -153,6 +191,7 @@ function renderPlan() {
       return `<td style="${heat(c.comfort)}"><strong>${pct(c.comfort)}</strong><span class="likely">${c.likely.map((l) => `${esc(l.champ)} ${pct(l.p)}`).join("<br>")}</span>${c.offPool > 0.25 ? `<em>${pct(c.offPool)} off-pool</em>` : ""}</td>`;
     }).join("")}</tr>`).join("")}</tbody></table>
     <p class="muted">Each cell: chance of a top-3 comfort pick for that role, then the most likely picks. "Off-pool" is the chance the player ends up on a champion they haven't played in this sample.</p>`;
+  renderGamePlan(forecast, null);
   $("#deny").innerHTML = `<p class="muted">Simulating each deny pick…</p>`;
   setTimeout(() => {
     if (token !== state.planToken) return;
@@ -162,6 +201,8 @@ function renderPlan() {
       return;
     }
     const ourRos = E.roster(games, us);
+    const solid = d.picks.find((p) => p.ourGames >= 3) || d.picks[0];
+    renderGamePlan(forecast, { ...solid, ourPlayer: ourRos[solid.role] });
     $("#deny").innerHTML = `<table class="deny"><thead><tr><th>Pick in G1</th><th>Role</th><th>Our player</th><th>Their games on it</th><th>Their comfort in that role, G2–G${length}</th></tr></thead><tbody>
       ${d.picks.slice(0, 8).map((p) => `<tr><td><strong>${esc(p.champ)}</strong></td><td>${p.role}</td><td>${esc(E.shortName(p.ourPlayer))} <span class="muted">${plural(p.ourGames, "game")}, ${p.ourWins}W</span></td><td class="num">${p.theirGames}</td><td><span class="drop">${pct(p.before)} → ${pct(p.after)}</span></td></tr>`).join("")}
       </tbody></table>
@@ -350,6 +391,15 @@ function renderLeague() {
   const f = state.summary.fearless;
   $("#league-facts").innerHTML = `<p><strong>${f.series_with_repeats}</strong> of ${f.multi_game_series} multi-game series in the sample repeat a champion, which confirms these events used Fearless Draft. Data fetched ${esc(state.summary.fetched)} from Leaguepedia.</p>
     <p>Why it matters for prep: by game 3, most picks come from outside a team's comfort zone. The deeper team wins the late games, and a champion you take away in the first game stays taken.</p>`;
+  const m = state.summary.winModel;
+  if (m) {
+    const e = m.evaluation;
+    const row = (name, r) => `<tr><td>${name}</td><td class="num">${pct(r.accuracy)}</td><td class="num">${r.brier.toFixed(3)}</td><td class="num">${r.logloss.toFixed(3)}</td></tr>`;
+    $("#winmodel").innerHTML = `<p class="lede">A live win-probability bar is easy to draw and hard to earn. We trained a logistic model on what was known before each game: team Elo, each player's games on their champion, and the champion's league win rate. Trained on the first ${e.train} games in date order and tested on the last ${e.test.games}:</p>
+      <table class="mini"><thead><tr><th>Model</th><th>Accuracy</th><th>Brier</th><th>Log loss</th></tr></thead><tbody>
+      ${row("Draft + Elo", e.test)}${row("Elo only", e.eloOnly)}${row("Blue side always wins", e.blueSideOnly)}</tbody></table>
+      <p class="muted">Lower Brier and log loss are better. The draft features add nothing measurable on this sample, and the test set is mostly Worlds, where Elo from regional play does not carry over. So Burnlist shows records with their sample sizes (for example "Team Liquid are 11–0 with Ambessa") instead of a win percentage it cannot back up. The model is in <code>pipeline/winmodel.py</code>.</p>`;
+  }
 }
 
 load().catch((error) => {

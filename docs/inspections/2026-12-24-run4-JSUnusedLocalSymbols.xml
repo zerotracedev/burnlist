@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/js/app.js</file>
+  <line>143</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/js/app.js" />
+  <problem_class id="JSUnusedLocalSymbols" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbol</problem_class>
+  <description>Unused constant pools</description>
+  <highlighted_element>pools</highlighted_element>
+  <language>JavaScript</language>
+  <offset>17</offset>
+  <length>5</length>
+</problem>
+</problems>

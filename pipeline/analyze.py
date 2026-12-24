@@ -18,6 +18,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import winmodel
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "web" / "data"
@@ -185,12 +187,16 @@ def main() -> None:
         "fearless": fearless_check(games),
         "comfortDecay": comfort_decay(games, pools),
     }
+    model = winmodel.train(games)
+    win_model = {k: model[k] for k in ("features", "bias", "weights", "evaluation")}
+    summary["winModel"] = win_model
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "games.json").write_text(json.dumps(games, separators=(",", ":"), ensure_ascii=False))
     (OUT / "players.json").write_text(json.dumps(pools, separators=(",", ":"), ensure_ascii=False))
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     print(json.dumps({k: summary[k] for k in ("games", "skipped", "teams", "from", "to", "fearless")}, indent=2))
     print(summary["comfortDecay"])
+    print(json.dumps(win_model["evaluation"], indent=2))
 
 
 if __name__ == "__main__":

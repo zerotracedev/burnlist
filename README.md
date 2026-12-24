@@ -28,9 +28,9 @@ Burnlist answers the two questions the Category 2 brief asks:
 | Tab | What a coach gets |
 |-----|-------------------|
 | **Scout** | Five insight cards, each with the evidence behind it (sample size, games). Player pools per role with the top-3 "comfort" champions marked. First-phase and second-phase ban priority, first-pick priority, bans aimed at them. A chart of how the team's comfort share moves from game 1 to game 5 against the league average. Macro habits (dragons, grubs, barons, towers) by side. |
-| **Plan** | A Monte Carlo forecast (1,500 simulated series) of the opponent's lineup in each game of a Bo3 or Bo5, as a heatmap of how often each role is still on a comfort champion. **Deny picks**: champions in their comfort top 3 that our own player in that role also plays. Picking one in game 1 removes it for both teams; Burnlist measures how much it lowers their comfort in games 2 to 5, with and without the pick. |
+| **Plan** | **How to win the draft**: up to five actions, each with its record: the ban target (the champion they win most with compared with without it, e.g. *Team Liquid are 11–0 on Ambessa, 51–34 without*), the best deny pick, the role whose comfort collapses latest in the series, the ban to expect, and the side to put them on. Then a Monte Carlo forecast (1,500 simulated series) of the opponent's lineup in each game of a Bo3 or Bo5, as a heatmap of how often each role is still on a comfort champion. **Deny picks**: champions in their comfort top 3 that our own player in that role also plays. Picking one in game 1 removes it for both teams; Burnlist measures how much it lowers their comfort in games 2 to 5, with and without the pick. |
 | **Board** | A live draft board for the series. Champions burned in earlier games are greyed out. The advice panel updates after every step: their most likely next picks given what is gone, ban targets, deny picks still open, and our own comfort left. Series notes copy to the clipboard as plain text for the team chat. State is kept in the browser. |
-| **League** | The league-wide comfort decay that motivates the whole tool, and the check that the data really is Fearless. |
+| **League** | The league-wide comfort decay that motivates the whole tool, the check that the data really is Fearless, and the test of a win-probability model (below). |
 
 Example from the 2026 data: against FlyQuest, Burnlist's best deny pick is **K'Sante**
 (top). Taking it in game 1 drops FlyQuest's expected top-lane comfort in games 2 to 5
@@ -86,6 +86,27 @@ player's history (×3), teammates in that role (×1) and the league's share for 
 series can be picked again. A forced pick (for example "we take K'Sante in game 1") is
 applied before sampling, which is how deny picks are scored.
 
+**Why there is no live win-% meter.** The brief suggests one, so we built and tested
+it before deciding. `pipeline/winmodel.py` fits a logistic regression on features known
+before each game (team Elo; each player's games on their champion; the champion's smoothed
+league win rate), trained on the first 70% of games in date order and tested on the last
+30%:
+
+| Model (test, 123 games) | Accuracy | Brier | Log loss |
+|---|---|---|---|
+| Draft + Elo | 56.1% | 0.274 | 0.756 |
+| Elo only | 56.1% | 0.258 | 0.714 |
+| Blue side always wins | 56.9% | 0.247 | 0.686 |
+
+The draft features add nothing measurable, and the test period is mostly Worlds, where
+regional Elo does not transfer. A coach should not be shown a percentage that a coin flip
+on side matches, so Burnlist shows records with sample sizes instead, and the League tab
+shows this table.
+
+**Ban targets.** For each champion a team has played at least 4 times, Burnlist compares
+their record with it and without it, smoothed toward 50% (2 wins in 4 virtual games) so a
+3–0 record does not outrank 12–4.
+
 **Limits, stated plainly.**
 
 - Comfort uses the whole sample, including late games, so it slightly favors champions
@@ -113,7 +134,7 @@ workflow, not an afterthought. The `.idea/` folder is committed.
   - `PyShadowingNames` caught a helper named `champ` that shadowed a loop variable; it is
     now `clean_champ`.
   - `PyUnresolvedReferences` led to type hints on the joined game records.
-  - On the web side it found an unlabeled search input (now labelled for screen readers),
+  - On the web side it found an unlabeled search input (now labeled for screen readers),
     a dead export, and grammar in comments (Grazie).
 - **Formatter and type hints** keep the pipeline readable for whoever maintains it next.
 
@@ -135,7 +156,7 @@ No API keys and no build step are needed. Python 3.11+ and Node 20+.
 ## Project layout
 
 ```
-pipeline/   fetch.py, analyze.py: Leaguepedia → web/data/*.json
+pipeline/   fetch.py, analyze.py, winmodel.py: Leaguepedia → web/data/*.json
 web/        the app: index.html, styles.css, js/engine.js (pure logic), js/app.js (UI)
 tests/      pytest for the pipeline, node:test for the engine
 docs/       inspection reports and the workflow write-up

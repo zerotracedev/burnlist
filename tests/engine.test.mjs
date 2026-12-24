@@ -56,3 +56,16 @@ test("predictPicks skips unavailable champions", () => {
   const p = E.predictPicks(games, pools, "Them", "Top", new Set(["t1"]));
   assert.ok(!p.some((x) => x.champ === "t1"));
 });
+
+test("ban targets compare records with and without a champion", () => {
+  const gs = [
+    game("1", "m1", 1, "Them", "X", ["k", "a2", "a3", "a4", "a5"], ["t1", "t2", "t3", "t4", "t5"], "blue"),
+    game("2", "m1", 2, "X", "Them", ["u1", "u2", "u3", "u4", "u5"], ["k", "b2", "b3", "b4", "b5"], "red"),
+    game("3", "m2", 1, "Them", "X", ["c1", "a2", "c3", "c4", "c5"], ["t1", "t2", "t3", "t4", "t5"], "red"),
+  ];
+  const k = E.banTargets(gs, "Them", 2).find((c) => c.champ === "k");
+  assert.equal(k.wins, 2);
+  assert.equal(k.withoutGames, 1);
+  assert.equal(k.withoutWins, 0);
+  assert.ok(k.lift > 0);
+});

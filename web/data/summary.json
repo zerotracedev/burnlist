@@ -54,5 +54,40 @@
       "picks": 70,
       "share": 0.1
     }
-  ]
+  ],
+  "winModel": {
+    "features": [
+      "elo",
+      "exp",
+      "champ"
+    ],
+    "bias": 0.1183,
+    "weights": {
+      "elo": 0.5998,
+      "exp": -0.0529,
+      "champ": -0.0876
+    },
+    "evaluation": {
+      "split": "chronological: first 70% of games train, last 30% test",
+      "train": 287,
+      "test": {
+        "games": 123,
+        "accuracy": 0.561,
+        "brier": 0.274,
+        "logloss": 0.756
+      },
+      "eloOnly": {
+        "games": 123,
+        "accuracy": 0.561,
+        "brier": 0.258,
+        "logloss": 0.714
+      },
+      "blueSideOnly": {
+        "games": 123,
+        "accuracy": 0.569,
+        "brier": 0.247,
+        "logloss": 0.686
+      }
+    }
+  }
 }

@@ -54,6 +54,9 @@ Each run's reports were read, the real findings fixed, and the evidence kept:
 | 3 | JSUnusedGlobalSymbols | `fearlessLocked` was exported but never used | removed; the board tracks burned champions itself |
 | 3 | PyUnresolvedReferences | A test indexed a record that may be `None` | assert it is not `None` first |
 | 3 | Grazie | Punctuation and agreement in UI copy and comments | rewritten |
+| 4 | PyTypeChecker | In `winmodel.py` a player looked up per role could be `None` where a `(player, champion)` key is built | typed the roster map |
+| 4 | PyUnresolvedReferences | `analyze.py` indexed into a mixed-type summary dict | kept the model output in its own typed variable |
+| 4 | JSUnusedLocalSymbols | An unused destructured variable in the new game-plan renderer | removed |
 
 Not every finding is a bug, and the ones left are understood: CSS classes that only appear
 in JavaScript template strings are reported as unused, the `$` query helper is mistaken for
@@ -69,10 +72,19 @@ reproducible with a seeded generator. The UI (`app.js`) only renders what the en
 
 ## 5. Checking the output like a coach would
 
-Every number on screen shows its sample size. Each insight card carries the evidence behind
+Every on-screen number shows its sample size. Each insight card carries the evidence behind
 it. Screenshots of every tab were reviewed after each change, and the data was checked
 against the rules of the format: of 140 multi-game series, none repeats a champion, which
 confirms the sample is Fearless.
+
+## 6. Testing an idea before shipping it
+
+The brief suggests a live draft win-rate. We built the model first (`pipeline/winmodel.py`,
+pure Python, run from the *Analyze* configuration) and scored it on a chronological
+split before writing any UI. It did not beat "blue side wins" on the test games, so the
+app shows that table and uses plain records with sample sizes instead. The unit tests in
+`tests/test_winmodel.py` pin down the property that matters most: every feature is built
+only from games played before the one being predicted.
 
 ## What we would do next
 

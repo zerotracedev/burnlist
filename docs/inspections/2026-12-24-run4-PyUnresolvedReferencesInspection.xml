@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/analyze.py</file>
+  <line>198</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/analyze.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'int' of 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]] | int | None | dict[Unknown, Unknown] | list[dict[Unknown, Unknown]] | Unknown' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>40</offset>
+  <length>1</length>
+</problem>
+</problems>

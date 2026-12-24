@@ -339,3 +339,32 @@ export function predictPicks(games, pools, team, role, unavailable, k = 5) {
   const total = w.reduce((s, [, x]) => s + x, 0) || 1;
   return w.sort((a, b) => b[1] - a[1]).slice(0, k).map(([champ, x]) => ({ champ, p: x / total }));
 }
+
+/**
+ * Ban targets with evidence: champions the team wins more with than without.
+ * Win rates are smoothed toward 50% (2 wins in 4 virtual games) so a 3-0 record does not
+ * outrank a 12-4 one. Returns the record with it, without it, and how often it was banned.
+ */
+export function banTargets(games, team, minGames = 4) {
+  const tg = teamGames(games, team);
+  const champs = new Map();
+  for (const { g, side, won } of tg) {
+    for (const p of g.picks[side]) {
+      const c = champs.get(p.champ) || { champ: p.champ, role: p.role, games: 0, wins: 0 };
+      c.games += 1;
+      c.wins += won ? 1 : 0;
+      champs.set(p.champ, c);
+    }
+  }
+  const totalWins = tg.filter((x) => x.won).length;
+  const smooth = (w, n) => (w + 2) / (n + 4);
+  const out = [];
+  for (const c of champs.values()) {
+    if (c.games < minGames) continue;
+    const withoutGames = tg.length - c.games;
+    const withoutWins = totalWins - c.wins;
+    const banned = tg.filter(({ g }) => g.bans.blue.includes(c.champ) || g.bans.red.includes(c.champ)).length;
+    out.push({ ...c, withoutGames, withoutWins, banned, lift: smooth(c.wins, c.games) - smooth(withoutWins, withoutGames) });
+  }
+  return out.sort((a, b) => b.lift - a.lift || b.games - a.games);
+}

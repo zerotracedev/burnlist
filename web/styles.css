@@ -46,6 +46,8 @@ h2 .hint { text-transform: none; letter-spacing: 0; color: var(--muted); font-we
 .card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 14px; }
 .card p { margin: 0; }
 .card .big { font-size: 20px; font-weight: 700; }
+.card .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hot); font-weight: 700; margin-bottom: 2px; }
+.plan-cards .card { border-left-color: var(--hot); }
 .card .ev { margin-top: 6px; color: var(--muted); font-family: var(--mono); font-size: 12px; }
 
 .pools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -159,3 +161,4 @@ footer { max-width: 1320px; margin: 0 auto; padding: 16px 24px 30px; color: var(
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mini { max-width: 560px; margin: 8px 0 10px; }
