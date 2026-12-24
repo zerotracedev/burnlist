@@ -4,7 +4,7 @@
 what they ban and pick, how their draft changes from game 1 to game 5, and which of their
 comfort champions you can "burn" early so they are gone for the rest of the series.
 
-Live: https://zerotracedev.github.io/burnlist/web/ · Demo video (2:16): https://youtu.be/c3D8rLlMJgk
+Live: https://zerotracedev.github.io/burnlist/web/ · Demo video (2:20): https://youtu.be/q_7UMm3lfJc
 
 Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, Category 2 (League of Legends
 draft and scouting).
