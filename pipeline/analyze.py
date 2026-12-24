@@ -109,12 +109,14 @@ def fearless_check(games: list[dict]) -> dict:
         dup = [c for c, n in seen.items() if n > 1]
         if dup:
             repeats.append({"match": s[0]["match"], "champions": dup})
-    return {"series": len(series), "multi_game_series": len(multi), "series_with_repeats": len(repeats), "examples": repeats[:5]}
+    return {"series": len(series), "multi_game_series": len(multi), "series_with_repeats": len(repeats),
+            "examples": repeats[:5]}
 
 
 def player_pools(players: list[dict], games_by_id: dict[str, dict]) -> dict:
     """team -> role -> player -> champion -> {games, wins, last}"""
-    pools: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {"games": 0, "wins": 0, "last": ""}))))
+    pools: dict = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {"games": 0, "wins": 0, "last": ""}))))
     for row in players:
         game = games_by_id.get(row["GameId"])
         if not game or row.get("Role") not in ROLES:
