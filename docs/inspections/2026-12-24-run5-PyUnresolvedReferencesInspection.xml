@@ -1,0 +1,168 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>125</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>52</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>125</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>86</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>240</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>38</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>240</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>81</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>242</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>33</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>242</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>50</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>242</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>64</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>242</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>78</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>243</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>34</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>243</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>51</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>243</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>68</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>244</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>33</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>244</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>50</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>244</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute '__getitem__'</description>
+  <highlighted_element>[</highlighted_element>
+  <language>Python</language>
+  <offset>67</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>244</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Unknown | None' does not have attribute 'get'</description>
+  <highlighted_element>get</highlighted_element>
+  <language>Python</language>
+  <offset>101</offset>
+  <length>3</length>
+</problem>
+</problems>

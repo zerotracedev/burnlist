@@ -1,0 +1,36 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>61</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type '_BufferT_co ≤: _WrappedBuffer', got 'IO[bytes] | None' instead</description>
+  <highlighted_element>proc.stdout</highlighted_element>
+  <language>Python</language>
+  <offset>32</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>103</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'get' matches the arguments. Argument types: (Unknown | None, dict[Unknown, Unknown]). Expected one of: (key: str, default: None), (key: str, default: dict[Unknown, Unknown]), (key: str, default: _T)</description>
+  <highlighted_element>(current, {})</highlighted_element>
+  <language>Python</language>
+  <offset>43</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>105</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Unknown | None' instead</description>
+  <highlighted_element>current</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>7</length>
+</problem>
+</problems>

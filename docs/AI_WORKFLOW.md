@@ -57,6 +57,9 @@ Each run's reports were read, the real findings fixed, and the evidence kept:
 | 4 | PyTypeChecker | In `winmodel.py` a player looked up per role could be `None` where a `(player, champion)` key is built | typed the roster map |
 | 4 | PyUnresolvedReferences | `analyze.py` indexed into a mixed-type summary dict | kept the model output in its own typed variable |
 | 4 | JSUnusedLocalSymbols | An unused destructured variable in the new game-plan renderer | removed |
+| 5 | PyShadowingNames | In `grid.py` a nested helper's parameter and a lambda shadowed loop variables of the feed parser | renamed |
+| 5 | PyTypeChecker / PyUnresolvedReferences | First-objective lookups that can be `None`, a role lookup with a `None` player, and the `zstd` pipe's optional stdout | a `keep()` helper, explicit guards and an assertion |
+| 5 | DuplicatedCode | `analyze.py` and `grid.py` wrote their outputs with the same four lines | one shared `write_outputs()` |
 
 Not every finding is a bug, and the ones left are understood: CSS classes that only appear
 in JavaScript template strings are reported as unused, the `$` query helper is mistaken for
@@ -77,7 +80,16 @@ it. Screenshots of every tab were reviewed after each change, and the data was c
 against the rules of the format: of 140 multi-game series, none repeats a champion, which
 confirms the sample is Fearless.
 
-## 6. Testing an idea before shipping it
+## 6. Adding the official GRID data without publishing it
+
+The GRID event feeds are licensed only for the hackathon, so they must never reach the
+repository or the public site. `pipeline/grid.py` streams them from a local clone (one pass
+per series, in parallel, about a minute for 728 series), writes to the git-ignored
+`web/data-grid/`, and the app picks that folder up when it exists. The *2b. Build GRID data*
+run configuration sets `STL_DATA_DIR`, and `.gitignore` blocks the data formats. The parser
+was the part PyCharm's inspections had the most to say about (run 5 above).
+
+## 7. Testing an idea before shipping it
 
 The brief suggests a live draft win-rate. We built the model first (`pipeline/winmodel.py`,
 pure Python, run from the *Analyze* configuration) and scored it on a chronological

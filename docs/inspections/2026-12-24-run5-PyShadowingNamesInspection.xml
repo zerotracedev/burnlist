@@ -1,0 +1,36 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>79</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'gid' from outer scope</description>
+  <highlighted_element>gid</highlighted_element>
+  <language>Python</language>
+  <offset>10</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>151</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'p' from outer scope</description>
+  <highlighted_element>p</highlighted_element>
+  <language>Python</language>
+  <offset>20</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>152</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'p' from outer scope</description>
+  <highlighted_element>p</highlighted_element>
+  <language>Python</language>
+  <offset>20</offset>
+  <length>1</length>
+</problem>
+</problems>

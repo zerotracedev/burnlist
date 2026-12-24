@@ -1,0 +1,26 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/analyze.py</file>
+  <line>213</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/analyze.py" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 213-216</description>
+  <highlighted_element>OUT.mkdir(parents=True, exist_ok=True)</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>38</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/grid.py</file>
+  <line>362</line>
+  <module>burnlist</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/grid.py" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 362-365</description>
+  <highlighted_element>OUT.mkdir(parents=True, exist_ok=True)</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>38</length>
+</problem>
+</problems>

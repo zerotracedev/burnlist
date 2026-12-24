@@ -7,7 +7,7 @@ web/data-grid/ exists, the app switches to GRID data and turns on the Macro tab.
 
     STL_DATA_DIR=../stl-hackathon-2026-grid-starter python3 pipeline/grid.py
 
-Per game it extracts:
+For each game, it extracts:
   - the draft in exact order (bans and picks, with the team and side of each action),
   - roles, inferred from the first items bought and where each player was early on,
   - early macro: first blood, scuttles, dragons, grubs, herald, first tower, gold at 10/15,
@@ -58,6 +58,7 @@ def open_feed(path: Path):
     if not shutil.which("zstd"):
         sys.exit("Need Python 3.14+, `pip install zstandard`, or the zstd command line tool.")
     proc = subprocess.Popen(["zstd", "-dc", str(path)], stdout=subprocess.PIPE)
+    assert proc.stdout is not None
     yield from io.TextIOWrapper(proc.stdout, encoding="utf-8")
     proc.wait()
 
@@ -76,8 +77,8 @@ def parse_series(path: Path) -> dict[str, dict]:
     games: dict[str, dict] = {}
     current = None
 
-    def g(gid):
-        return games.setdefault(gid, {"draft": [], "start": None, "players": {}, "events": [], "duration": None})
+    def g(game_id):
+        return games.setdefault(game_id, {"draft": [], "start": None, "players": {}, "events": [], "duration": None})
 
     for line in open_feed(path):
         env = json.loads(line)
@@ -120,9 +121,9 @@ def parse_series(path: Path) -> dict[str, dict]:
                 side = st.get("side")
                 pos = pg.get("position")
                 if t == "player-killed-player":
-                    vpos = ((target.get("state") or {}).get("game") or {}).get("position") or pos
+                    vpos = ((target.get("state") or {}).get("game") or {}).get("position") or pos or {}
                     game["events"].append({"t": round(sec), "type": "kill", "side": side, "player": st.get("name"),
-                                           "x": vpos["x"] if vpos else None, "y": vpos["y"] if vpos else None})
+                                           "x": vpos.get("x"), "y": vpos.get("y")})
                 elif t in ("player-killed-ATierNPC", "player-killed-STierNPC", "player-killed-BTierNPC"):
                     game["events"].append({"t": round(sec), "type": target.get("id"), "side": side, "player": st.get("name")})
                 elif t == "player-destroyed-tower":
@@ -148,8 +149,8 @@ def infer_roles(players: dict) -> dict:
                 roles[hits[0]] = role
                 left.remove(hits[0])
 
-        take(lambda p: any(s in i for i in p["items"] for s in JUNGLE_STARTERS), "Jungle")
-        take(lambda p: any(s in i for i in p["items"] for s in SUPPORT_STARTERS), "Support")
+        take(lambda pl: any(s in i for i in pl["items"] for s in JUNGLE_STARTERS), "Jungle")
+        take(lambda pl: any(s in i for i in pl["items"] for s in SUPPORT_STARTERS), "Support")
         if "Support" not in [roles.get(x) for x in pids]:
             poorest = min(left, key=lambda x: players[x]["gold"].get(600, 1e9))
             roles[poorest] = "Support"
@@ -182,6 +183,17 @@ def first(events, kind, pred=lambda e: True):
     return None
 
 
+def tower_lane(tower_id: str | None) -> str | None:
+    """'blue-turret-bot-1' -> 'bot'."""
+    parts = (tower_id or "").split("-")
+    return parts[2] if len(parts) > 2 else None
+
+
+def keep(event: dict | None, *keys: str) -> dict | None:
+    """The given keys of an event, or None when there was no such event."""
+    return {k: event.get(k) for k in keys} if event is not None else None
+
+
 def build_game(meta_row: dict, raw: dict, series_meta: dict) -> dict | None:
     names = series_meta.get("team_names", {})
     sides = {meta_row["team1_side"]: names.get(meta_row["team1_id"], meta_row["team1_name"]),
@@ -204,7 +216,7 @@ def build_game(meta_row: dict, raw: dict, series_meta: dict) -> dict | None:
             bans[d["side"]].append(d["champ"])
         else:
             player = roster.get((d["side"], d["champ"]))
-            picks[d["side"]].append({"champ": d["champ"], "role": name_role.get((d["side"], player))})
+            picks[d["side"]].append({"champ": d["champ"], "role": name_role.get((d["side"], player)) if player else None})
     if any(len(picks[s]) != 5 or any(p["role"] is None for p in picks[s]) for s in picks):
         return None
     for s in bans:
@@ -239,10 +251,10 @@ def build_game(meta_row: dict, raw: dict, series_meta: dict) -> dict | None:
         e = next((e for e in ev if e["type"] in ("riftScuttlerTop", "riftScuttlerBot") and e.get("side") == s), None)
         scut[s] = {"where": "top" if e["type"].endswith("Top") else "bot", "t": e["t"]} if e else None
     early = {
-        "firstBlood": {"side": fb["side"], "t": fb["t"], "x": fb["x"], "y": fb["y"]} if fb else None,
-        "firstDragon": {"side": fd["side"], "t": fd["t"], "type": fd["type"]} if fd else None,
-        "firstTower": {"side": ft["side"], "t": ft["t"], "lane": ft["id"].split("-")[2] if ft and ft.get("id") else None} if ft else None,
-        "firstHerald": (lambda e: {"side": e["side"], "t": e["t"]} if e else None)(first(ev, "riftHerald")),
+        "firstBlood": keep(fb, "side", "t", "x", "y"),
+        "firstDragon": keep(fd, "side", "t", "type"),
+        "firstTower": {**keep(ft, "side", "t"), "lane": tower_lane(ft.get("id"))} if ft is not None else None,
+        "firstHerald": keep(first(ev, "riftHerald"), "side", "t"),
         "firstScuttle": scut,
         "gold": gold,
         "jungleTrail": jungle_trail,
@@ -359,10 +371,7 @@ def main() -> None:
     }
     model = winmodel.train(games)
     summary["winModel"] = {k: model[k] for k in ("features", "bias", "weights", "evaluation")}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "games.json").write_text(json.dumps(games, separators=(",", ":"), ensure_ascii=False))
-    (OUT / "players.json").write_text(json.dumps(pools, separators=(",", ":"), ensure_ascii=False))
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    analyze.write_outputs(OUT, games, pools, summary)
     print(json.dumps({k: summary[k] for k in ("games", "skipped", "teams", "from", "to", "roleFixes", "feedErrors")}, indent=2))
     print(summary["fearless"], summary["comfortDecay"])
     for sid, err in errors[:5]:

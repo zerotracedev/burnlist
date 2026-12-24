@@ -147,6 +147,13 @@ def player_pools_from_games(games: list[dict]) -> dict:
     return json.loads(json.dumps(pools))
 
 
+def write_outputs(out_dir: Path, games: list[dict], pools: dict, summary: dict) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "games.json").write_text(json.dumps(games, separators=(",", ":"), ensure_ascii=False))
+    (out_dir / "players.json").write_text(json.dumps(pools, separators=(",", ":"), ensure_ascii=False))
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+
+
 def comfort_decay(games: list[dict], pools: dict) -> list[dict]:
     """League-wide: in game N of a series, how often does a player end up on one
     of their own three most-played champions? Fearless should push this down."""
@@ -210,10 +217,7 @@ def main() -> None:
     model = winmodel.train(games)
     win_model = {k: model[k] for k in ("features", "bias", "weights", "evaluation")}
     summary["winModel"] = win_model
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "games.json").write_text(json.dumps(games, separators=(",", ":"), ensure_ascii=False))
-    (OUT / "players.json").write_text(json.dumps(pools, separators=(",", ":"), ensure_ascii=False))
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    write_outputs(OUT, games, pools, summary)
     print(json.dumps({k: summary[k] for k in ("games", "skipped", "teams", "from", "to", "fearless")}, indent=2))
     print(summary["comfortDecay"])
     print(json.dumps(win_model["evaluation"], indent=2))
