@@ -15,7 +15,7 @@
       <span class="logo" aria-hidden="true"></span>
       <div>
         <strong>BURNLIST</strong>
-        <small>Fearless series prep · Cloud9 LoL</small>
+        <small>Fearless series prep · LoL</small>
       </div>
     </div>
     <div class="matchup">
@@ -23,11 +23,13 @@
       <span class="vs">vs</span>
       <label>Opponent <select id="them"></select></label>
       <label>Series <select id="length"><option value="3">Bo3</option><option value="5" selected>Bo5</option></select></label>
+      <label id="period-wrap" hidden>Games <select id="period"></select></label>
     </div>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="scout" aria-selected="true">Scout</button>
       <button role="tab" data-tab="plan">Series plan</button>
       <button role="tab" data-tab="board">Draft board</button>
+      <button role="tab" data-tab="macro">Macro</button>
       <button role="tab" data-tab="league">League</button>
     </nav>
   </header>
@@ -62,7 +64,7 @@
         <h1 id="plan-title">Series plan</h1>
         <p class="record">Model: each player picks from their own pool first, then their team's, then the role's league pool, never a champion already picked in the series. <span id="plan-runs"></span></p>
       </div>
-      <h2>How to win the draft <span class="hint">actions for Cloud9, each with the games behind it</span></h2>
+      <h2>How to win the draft <span class="hint" id="plan-hint">actions for us, each with the games behind it</span></h2>
       <div class="cards plan-cards" id="gameplan"></div>
       <h2>How their pools run out <span class="hint">chance each player is on one of the team's top-3 comfort picks for the role, per game</span></h2>
       <div id="forecast"></div>
@@ -92,6 +94,14 @@
       </div>
     </section>
 
+    <section id="tab-macro" class="tab" role="tabpanel" hidden>
+      <div class="head-row">
+        <h1 id="macro-title">Macro context</h1>
+        <p class="record" id="macro-record"></p>
+      </div>
+      <div id="macro-body"></div>
+    </section>
+
     <section id="tab-league" class="tab" role="tabpanel" hidden>
       <h1>The Fearless effect, league-wide</h1>
       <div id="decay"></div>
@@ -102,7 +112,7 @@
   </main>
 
   <footer>
-    Draft data: <a href="https://lol.fandom.com/">Leaguepedia</a>, CC BY-SA 3.0, fetched by <code>pipeline/fetch.py</code>. Burnlist is a fan-made prep tool, not affiliated with Riot Games. Champion names are Riot Games' trademarks. <a href="https://github.com/zerotracedev/burnlist">Source</a>.
+    <span id="source-note">Draft data: <a href="https://lol.fandom.com/">Leaguepedia</a>, CC BY-SA 3.0, fetched by <code>pipeline/fetch.py</code>.</span> Burnlist is a fan-made prep tool, not affiliated with Riot Games. Champion names are Riot Games' trademarks. <a href="https://github.com/zerotracedev/burnlist">Source</a>.
   </footer>
 </body>
 </html>

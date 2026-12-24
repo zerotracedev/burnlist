@@ -368,3 +368,71 @@ export function banTargets(games, team, minGames = 4) {
   }
   return out.sort((a, b) => b.lift - a.lift || b.games - a.games);
 }
+
+/** Player pools (team -> role -> player -> champion -> {games, wins, last}) from game records. */
+export function poolsFromGames(games) {
+  const pools = {};
+  for (const g of games) {
+    for (const side of ["blue", "red"]) {
+      const names = g.players?.[side] || {};
+      for (const p of g.picks[side]) {
+        const player = names[p.role];
+        if (!player) continue;
+        const cell = (((pools[g[side]] ??= {})[p.role] ??= {})[player] ??= {})[p.champ] ??= { games: 0, wins: 0, last: "" };
+        cell.games += 1;
+        cell.wins += g.winner === side ? 1 : 0;
+        if (g.date > cell.last) cell.last = g.date;
+      }
+    }
+  }
+  return pools;
+}
+
+const rate = (hit, n) => ({ hit, n, p: n ? hit / n : null });
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+
+/**
+ * Early-game profile of a team from GRID games (records with an `early` block).
+ * Gold is from the team's point of view (positive = ahead). Times are game seconds.
+ */
+export function macroProfile(games, team) {
+  const tg = teamGames(games, team).filter((x) => x.g.early);
+  const out = { games: tg.length, bySide: {} };
+  const firsts = (key) => rate(tg.filter((x) => x.g.early[key]?.side === x.side).length, tg.filter((x) => x.g.early[key]).length);
+  out.firstBlood = firsts("firstBlood");
+  out.firstDragon = firsts("firstDragon");
+  out.firstHerald = firsts("firstHerald");
+  out.firstTower = firsts("firstTower");
+  const sign = (x) => (x.side === "blue" ? 1 : -1);
+  out.gold10 = mean(tg.map((x) => sign(x) * (x.g.early.gold?.["600"] ?? 0)));
+  out.gold15 = mean(tg.map((x) => sign(x) * (x.g.early.gold?.["900"] ?? 0)));
+  out.ahead15 = rate(tg.filter((x) => sign(x) * (x.g.early.gold?.["900"] ?? 0) > 0).length, tg.length);
+  out.grubs = mean(tg.map((x) => x.g.macro[x.side].grubs));
+  out.dragonTime = mean(tg.map((x) => x.g.early.firstDragon).filter((d, i) => d && d.side === tg[i].side).map((d) => d.t));
+  const lanes = {};
+  for (const x of tg) {
+    const t = x.g.early.firstTower;
+    if (t && t.side === x.side && t.lane) lanes[t.lane] = (lanes[t.lane] || 0) + 1;
+  }
+  out.firstTowerLane = Object.entries(lanes).sort((a, b) => b[1] - a[1]).map(([lane, n]) => ({ lane, n }));
+  for (const side of ["blue", "red"]) {
+    const s = tg.filter((x) => x.side === side);
+    const sc = s.map((x) => x.g.early.firstScuttle?.[side]).filter(Boolean);
+    out.bySide[side] = {
+      games: s.length,
+      scuttleTop: rate(sc.filter((c) => c.where === "top").length, sc.length),
+      scuttleTime: mean(sc.map((c) => c.t)),
+      trails: s.map((x) => x.g.early.jungleTrail?.[side]).filter((t) => t?.length),
+    };
+  }
+  out.kills = tg.flatMap((x) => (x.g.early.kills || []).map(([t, s, px, py]) => ({ t, ours: s === x.side[0], x: px, y: py })));
+  return out;
+}
+
+/** League average of the same early numbers, over every team in the games. */
+export function macroLeague(games) {
+  const withEarly = games.filter((g) => g.early);
+  const share = (key) => rate(withEarly.filter((g) => g.early[key]?.side === "blue").length, withEarly.filter((g) => g.early[key]).length);
+  const sc = withEarly.flatMap((g) => ["blue", "red"].map((s) => g.early.firstScuttle?.[s]).filter(Boolean));
+  return { games: withEarly.length, blueFirstBlood: share("firstBlood"), blueFirstDragon: share("firstDragon"), scuttleTop: rate(sc.filter((c) => c.where === "top").length, sc.length) };
+}

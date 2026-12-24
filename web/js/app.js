@@ -6,23 +6,54 @@ const pct = (x) => (x === null || x === undefined || Number.isNaN(x) ? "–" : `
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const state = { games: [], pools: {}, summary: {}, us: "Cloud9", them: null, length: 5, tab: "scout", game: 0, planToken: 0 };
+const state = { games: [], pools: {}, summary: {}, us: "", them: null, length: 5, tab: "scout", game: 0, planToken: 0 };
+
+/** GRID data (local only, licensed for the hackathon) when present; else the public Leaguepedia build. */
+async function loadData() {
+  const want = new URLSearchParams(location.search).get("data");
+  for (const dir of want === "public" ? ["data"] : ["data-grid", "data"]) {
+    try {
+      const [games, pools, summary] = await Promise.all(["games", "players", "summary"].map((n) => fetch(`${dir}/${n}.json`).then((r) => {
+        if (!r.ok) throw new Error(`${dir}/${n}.json: ${r.status}`);
+        return r.json();
+      })));
+      return { games, pools, summary, grid: dir === "data-grid" };
+    } catch {
+      // fall through to the next source
+    }
+  }
+  throw new Error("No data found");
+}
+
+/** Apply the period filter: everything after this works on state.games. */
+function applyPeriod() {
+  const all = state.allGames;
+  state.games = state.period === "all" ? all : all.filter((g) => g.date.startsWith(state.period));
+  state.pools = state.grid || state.period !== "all" ? E.poolsFromGames(state.games) : state.filePools;
+  state.champs = E.champions(state.allGames);
+}
 
 async function load() {
-  const [games, pools, summary] = await Promise.all(["games", "players", "summary"].map((n) => fetch(`data/${n}.json`).then((r) => r.json())));
-  Object.assign(state, { games, pools, summary });
-  state.champs = E.champions(games);
-  const teams = E.teams(games);
+  const { games, pools, summary, grid } = await loadData();
+  Object.assign(state, { allGames: games, filePools: pools, summary, grid });
   const params = new URLSearchParams(location.hash.slice(1));
-  state.us = params.get("us") || "Cloud9";
+  const years = [...new Set(games.map((g) => g.date.slice(0, 4)))].sort().reverse();
+  state.period = params.get("p") || (grid ? years[0] : "all");
+  if (grid) {
+    $("#period-wrap").hidden = false;
+    $("#period").innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("") + `<option value="all">All (${years.slice().reverse().join("–")})</option>`;
+    $("#period").value = state.period;
+    $("#period").addEventListener("change", (e) => { state.period = e.target.value; applyPeriod(); fillTeams(); refresh(); });
+    $("#source-note").innerHTML = "Data: official GRID esports data, Sky's The Limit 2026 hackathon license, loaded from a local build (<code>pipeline/grid.py</code>), never published.";
+  }
+  applyPeriod();
+  const teams = E.teams(state.games);
+  const c9 = teams.find((t) => /cloud9/i.test(t.name))?.name;
+  state.us = params.get("us") || c9 || teams[0].name;
   state.them = params.get("vs") || teams.find((t) => t.name !== state.us)?.name;
   state.length = Number(params.get("bo")) === 3 ? 3 : 5;
   state.tab = params.get("tab") || "scout";
-  for (const id of ["us", "them"]) {
-    $(`#${id}`).innerHTML = teams.map((t) => `<option value="${esc(t.name)}">${esc(t.name)} (${t.games})</option>`).join("");
-  }
-  $("#us").value = state.us;
-  $("#them").value = state.them;
+  fillTeams();
   $("#length").value = String(state.length);
   $("#us").addEventListener("change", (e) => { state.us = e.target.value; refresh(); });
   $("#them").addEventListener("change", (e) => { state.them = e.target.value; refresh(); });
@@ -31,21 +62,34 @@ async function load() {
     b.addEventListener("click", () => { state.tab = b.dataset.tab; refresh(); });
   }
   const s = summary;
-  $("#dataset").innerHTML = `${s.games} pro games, ${s.teams} teams, ${esc(s.from)} to ${esc(s.to)}: ${s.events.map(esc).join(" · ")}. Fearless check: ${s.fearless.multi_game_series} multi-game series, ${s.fearless.series_with_repeats} with a repeated champion.`;
+  const leagues = [...new Set(s.events.map((e) => e.split(" - ")[0]))];
+  const where = s.events.length > 6 ? `${s.events.length} events (${leagues.map(esc).join(", ")})` : s.events.map(esc).join(" · ");
+  $("#dataset").innerHTML = `${grid ? "<strong>GRID official data.</strong> " : ""}${s.games} pro games, ${s.teams} teams, ${esc(s.from)} to ${esc(s.to)}: ${where}. Fearless check: ${s.fearless.multi_game_series} multi-game series, ${s.fearless.series_with_repeats} with a repeated champion.`;
   setupBoard();
   refresh();
 }
 
+function fillTeams() {
+  const teams = E.teams(state.games);
+  for (const id of ["us", "them"]) {
+    $(`#${id}`).innerHTML = teams.map((t) => `<option value="${esc(t.name)}">${esc(t.name)} (${t.games})</option>`).join("");
+  }
+  if (!teams.some((t) => t.name === state.us)) state.us = teams.find((t) => /cloud9/i.test(t.name))?.name || teams[0].name;
+  if (!teams.some((t) => t.name === state.them) || state.them === state.us) state.them = teams.find((t) => t.name !== state.us)?.name;
+  $("#us").value = state.us;
+  $("#them").value = state.them;
+}
+
 function refresh() {
-  const p = new URLSearchParams({ us: state.us, vs: state.them, bo: state.length, tab: state.tab });
+  const p = new URLSearchParams({ us: state.us, vs: state.them, bo: state.length, tab: state.tab, ...(state.grid ? { p: state.period } : {}) });
   history.replaceState(null, "", `#${p}`);
   for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === state.tab));
-  for (const t of ["scout", "plan", "board", "league"]) $(`#tab-${t}`).hidden = t !== state.tab;
+  for (const t of ["scout", "plan", "board", "macro", "league"]) $(`#tab-${t}`).hidden = t !== state.tab;
   if (state.us === state.them) {
     $(`#tab-${state.tab}`).querySelector("h1").textContent = "Pick two different teams";
     return;
   }
-  ({ scout: renderScout, plan: renderPlan, board: renderBoard, league: renderLeague })[state.tab]();
+  ({ scout: renderScout, plan: renderPlan, board: renderBoard, macro: renderMacro, league: renderLeague })[state.tab]();
 }
 
 // ---------------------------------------------------------------------------------
@@ -136,6 +180,90 @@ function bars(rows, aLabel, bLabel) {
 }
 
 // ---------------------------------------------------------------------------------
+// Macro (GRID event data only)
+
+const clock = (sec) => (sec === null || sec === undefined ? "–" : `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}`);
+const signed = (v) => (v === null || v === undefined ? "–" : `${v >= 0 ? "+" : "−"}${Math.abs(Math.round(v)).toLocaleString("en-US")}`);
+
+/** An original, schematic Summoner's Rift: lanes, river and bases. Game units 0..15000, y up. */
+function minimap(inner, label) {
+  const S = 300, m = (v) => (v / 15000) * S;
+  return `<svg viewBox="0 0 ${S} ${S}" class="minimap" role="img" aria-label="${esc(label)}">
+    <rect width="${S}" height="${S}" rx="10" class="mm-bg"/>
+    <path d="M ${m(1300)} ${S - m(1300)} L ${m(13700)} ${S - m(13700)}" class="mm-lane"/>
+    <path d="M ${m(1300)} ${S - m(1300)} L ${m(1300)} ${S - m(13700)} L ${m(13700)} ${S - m(13700)}" class="mm-lane"/>
+    <path d="M ${m(1300)} ${S - m(1300)} L ${m(13700)} ${S - m(1300)} L ${m(13700)} ${S - m(13700)}" class="mm-lane"/>
+    <path d="M ${m(2600)} ${S - m(12400)} L ${m(12400)} ${S - m(2600)}" class="mm-river"/>
+    <circle cx="${m(1300)}" cy="${S - m(1300)}" r="16" class="mm-base blue"/><circle cx="${m(13700)}" cy="${S - m(13700)}" r="16" class="mm-base red"/>
+    ${inner(m, S)}</svg>`;
+}
+
+function trailsSvg(trails) {
+  // Dots only: GRID positions arrive with events, so straight lines between them would invent a path.
+  return (m, S) => trails.flatMap((tr) => tr.filter(([t]) => t >= 75).map(([t, x, y]) =>
+    `<circle cx="${m(x).toFixed(1)}" cy="${(S - m(y)).toFixed(1)}" r="3" class="mm-pt ${t < 150 ? "t1" : "t2"}"><title>${clock(t)}</title></circle>`)).join("");
+}
+
+function killsSvg(kills) {
+  return (m, S) => kills.map((k) => `<circle cx="${m(k.x).toFixed(1)}" cy="${(S - m(k.y)).toFixed(1)}" r="3.2" class="${k.ours ? "mm-kill" : "mm-death"}"><title>${clock(k.t)}</title></circle>`).join("");
+}
+
+function renderMacro() {
+  const { games, us, them } = state;
+  $("#macro-title").textContent = `Macro context: ${them}`;
+  if (!state.grid) {
+    $("#macro-record").textContent = "";
+    $("#macro-body").innerHTML = `<p class="callout">Macro context needs the official GRID event data (jungle paths, early objectives, kill positions). The data is licensed for the hackathon only and cannot be published, so this public build uses Leaguepedia drafts. Run <code>pipeline/grid.py</code> with a local clone of the GRID starter repository to turn this tab on.</p>`;
+    return;
+  }
+  const m = E.macroProfile(games, them);
+  const o = E.macroProfile(games, us);
+  const L = E.macroLeague(games);
+  $("#macro-record").textContent = `${m.games} games with GRID event data · ${state.period === "all" ? "all seasons" : state.period}`;
+  if (!m.games) {
+    $("#macro-body").innerHTML = `<p class="muted">No GRID games for ${esc(them)} in this period.</p>`;
+    return;
+  }
+  const r = (x) => `${x.hit}/${x.n}`;
+  const cards = [];
+  for (const side of ["blue", "red"]) {
+    const b = m.bySide[side];
+    if (b.scuttleTop.n >= 4) {
+      const top = b.scuttleTop.p >= 0.5;
+      cards.push({ tag: `Jungle · ${side} side`, big: `${top ? "Top" : "Bot"} scuttle first`, text: `${pct(top ? b.scuttleTop.p : 1 - b.scuttleTop.p)} of ${side}-side games, first scuttle at ${clock(b.scuttleTime)} on average.`,
+        ev: `${top ? b.scuttleTop.hit : b.scuttleTop.n - b.scuttleTop.hit} of ${b.scuttleTop.n} games · league: ${pct(L.scuttleTop.p)} top` });
+    }
+  }
+  cards.push({ tag: "First blood", big: pct(m.firstBlood.p), text: `They draw first blood in ${r(m.firstBlood)} games.`, ev: `us: ${pct(o.firstBlood.p)} (${r(o.firstBlood)})` });
+  cards.push({ tag: "First dragon", big: pct(m.firstDragon.p), text: `First dragon in ${r(m.firstDragon)} games, at ${clock(m.dragonTime)} on average when they take it.`, ev: `us: ${pct(o.firstDragon.p)}` });
+  cards.push({ tag: "Gold at 15", big: signed(m.gold15), text: `Average gold lead at 15:00; ahead in ${pct(m.ahead15.p)} of games.`, ev: `at 10:00: ${signed(m.gold10)} · us at 15:00: ${signed(o.gold15)}` });
+  if (m.firstTowerLane[0]) {
+    const ft = m.firstTowerLane[0];
+    cards.push({ tag: "First tower", big: `${ft.lane[0].toUpperCase()}${ft.lane.slice(1)} lane`, text: `When they take first tower (${r(m.firstTower)}), it is in ${ft.lane} lane ${ft.n} times.`, ev: m.firstTowerLane.map((l) => `${l.lane} ${l.n}`).join(" · ") });
+  }
+  const row = (name, a, b, fmt) => `<tr><td>${name}</td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td></tr>`;
+  const pr = (x) => `${pct(x.p)} <small>${x.hit}/${x.n}</small>`;
+  const pre = m.kills.filter((k) => k.t <= 900);
+  $("#macro-body").innerHTML = `<div class="cards plan-cards">${cards.map((c) => `<article class="card"><p class="tag">${esc(c.tag)}</p><p class="big">${esc(c.big)}</p><p>${esc(c.text)}</p><p class="ev">${esc(c.ev)}</p></article>`).join("")}</div>
+    <div class="maps">
+      <figure>${minimap(trailsSvg(m.bySide.blue.trails), "Jungler paths, blue side")}<figcaption><strong>Jungler, 1:15–3:30, blue side</strong> · ${m.bySide.blue.trails.length} games · <span class="key-t1"></span> before 2:30 <span class="key-t2"></span> 2:30–3:30. Positions recorded with GRID events.</figcaption></figure>
+      <figure>${minimap(trailsSvg(m.bySide.red.trails), "Jungler paths, red side")}<figcaption><strong>Jungler, 1:15–3:30, red side</strong> · ${m.bySide.red.trails.length} games.</figcaption></figure>
+      <figure>${minimap(killsSvg(pre), "Kills before 15 minutes")}<figcaption><strong>Fights before 15:00</strong> · <span class="key-kill"></span> they got the kill (${pre.filter((k) => k.ours).length}) · <span class="key-death"></span> they died (${pre.filter((k) => !k.ours).length}).</figcaption></figure>
+    </div>
+    <h2>Early game, side by side <span class="hint">from GRID events; first-objective rates over games where it happened</span></h2>
+    <table class="mini"><thead><tr><th></th><th>${esc(them)}</th><th>${esc(us)}</th></tr></thead><tbody>
+      ${row("First blood", m.firstBlood, o.firstBlood, pr)}
+      ${row("First dragon", m.firstDragon, o.firstDragon, pr)}
+      ${row("First herald", m.firstHerald, o.firstHerald, pr)}
+      ${row("First tower", m.firstTower, o.firstTower, pr)}
+      ${row("Void grubs per game", m.grubs, o.grubs, (v) => (v === null ? "–" : v.toFixed(1)))}
+      ${row("Gold at 10:00", m.gold10, o.gold10, signed)}
+      ${row("Gold at 15:00", m.gold15, o.gold15, signed)}
+    </tbody></table>
+    <p class="muted">Times are measured from the game start event, so a pause early in a game shifts them slightly. Roles are inferred from starting items and early positions, then fixed to each player's usual role.</p>`;
+}
+
+// ---------------------------------------------------------------------------------
 // Series plan
 
 /** "How to win the draft": a few actions for us, each backed by a record from the data. */
@@ -165,6 +293,17 @@ function renderGamePlan(forecast, deny) {
   if (t.phase1Bans[0]) {
     cards.push({ tag: "Expect banned", big: t.phase1Bans[0].key, text: `Their go-to first-phase ban. Don't build game 1 around it.`,
       ev: `${t.phase1Bans[0].n} of ${t.games} games · then ${t.phase1Bans.slice(1, 3).map((b) => `${b.key} ${b.n}`).join(", ")}` });
+  }
+  if (state.grid) {
+    const mp = E.macroProfile(games, them);
+    const opening = ["blue", "red"].map((side) => ({ side, ...mp.bySide[side] })).filter((b) => b.scuttleTop.n >= 4)
+      .map((b) => ({ ...b, lean: Math.max(b.scuttleTop.p, 1 - b.scuttleTop.p), where: b.scuttleTop.p >= 0.5 ? "top" : "bot" }))
+      .sort((x, y) => y.lean - x.lean)[0];
+    if (opening && opening.lean >= 0.6) {
+      const lane = opening.where === "top" ? "top laner" : "bot lane";
+      cards.push({ tag: "Early jungle", big: `${opening.where === "top" ? "Top" : "Bot"} side on ${opening.side}`, text: `Their jungler takes the ${opening.where} scuttle first in ${pct(opening.lean)} of ${opening.side}-side games. Give our ${lane} a champion that survives early pressure there, and ward ${opening.where} river before ${clock(opening.scuttleTime)}.`,
+        ev: `${Math.round(opening.lean * opening.scuttleTop.n)} of ${opening.scuttleTop.n} games · GRID events` });
+    }
   }
   const bw = t.blue.games ? t.blue.wins / t.blue.games : 0;
   const rw = t.red.games ? t.red.wins / t.red.games : 0;

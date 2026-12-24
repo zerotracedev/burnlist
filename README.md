@@ -9,6 +9,19 @@ Live: https://zerotracedev.github.io/burnlist/web/ · Demo video (2:20): https:/
 Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, Category 2 (League of Legends
 draft and scouting).
 
+## Two data modes
+
+| | Public demo (link above) | Full mode, for judges |
+|---|---|---|
+| Data | Leaguepedia, CC BY-SA 3.0: 410 games from 9 events in 2026 | **Official GRID esports data** from the hackathon: 1,691 games, 728 series, 44 teams, LCK, LEC, LCS and LTA, 2025–2026 |
+| Tabs | Scout, Series plan, Draft board, League | All of those plus **Macro**: jungle openings, early objectives, gold at 10 and 15, fight maps |
+| How | open the link | clone the GRID starter repo next to this one, run `pipeline/grid.py`, serve `web/` (see below) |
+
+The GRID data is licensed only for building and judging hackathon projects and must not be
+published, so the public site cannot include it. `pipeline/grid.py` reads a local clone and
+writes to `web/data-grid/`, which is git-ignored; the app uses it automatically when it is
+there. Nothing from the GRID data is committed to this repository.
+
 ## The problem
 
 Since 2025 the LCS and international events play **Fearless Draft**: a champion picked in a
@@ -30,6 +43,7 @@ Burnlist answers the two questions the Category 2 brief asks:
 | **Scout** | Five insight cards, each with the evidence behind it (sample size, games). Player pools per role with the top-3 "comfort" champions marked. First-phase and second-phase ban priority, first-pick priority, bans aimed at them. A chart of how the team's comfort share moves from game 1 to game 5 against the league average. Macro habits (dragons, grubs, barons, towers) by side. |
 | **Plan** | **How to win the draft**: up to five actions, each with its record: the ban target (the champion they win most with compared with without it, e.g. *Team Liquid are 11–0 on Ambessa, 51–34 without*), the best deny pick, the role whose comfort collapses latest in the series, the ban to expect, and the side to put them on. Then a Monte Carlo forecast (1,500 simulated series) of the opponent's lineup in each game of a Bo3 or Bo5, as a heatmap of how often each role is still on a comfort champion. **Deny picks**: champions in their comfort top 3 that our own player in that role also plays. Picking one in game 1 removes it for both teams; Burnlist measures how much it lowers their comfort in games 2 to 5, with and without the pick. |
 | **Board** | A live draft board for the series. Champions burned in earlier games are greyed out. The advice panel updates after every step: their most likely next picks given what is gone, ban targets, deny picks still open, and our own comfort left. Series notes copy to the clipboard as plain text for the team chat. State is kept in the browser. |
+| **Macro** (GRID) | Early-game context for the draft: which scuttle their jungler takes first on each side (and when), first blood, dragon, herald and tower rates against ours, the lane of their first tower, gold at 10:00 and 15:00, the jungler's positions from 1:15 to 3:30 on an original schematic map, and where they win and lose fights before 15:00. The Series plan adds an "Early jungle" action when their opening is predictable. |
 | **League** | The league-wide comfort decay that motivates the whole tool, the check that the data really is Fearless, and the test of a win-probability model (below). |
 
 Example from the 2026 data: against FlyQuest, Burnlist's best deny pick is **K'Sante**
@@ -139,6 +153,32 @@ workflow, not an afterthought. The `.idea/` folder is committed.
 - **Formatter and type hints** keep the pipeline readable for whoever maintains it next.
 
 See [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) for the full workflow write-up.
+
+## Run it with the GRID data (full mode)
+
+```bash
+cd ..   # next to this repository, never inside it
+git clone --filter=blob:none --sparse https://github.com/cloud9esports/stl-hackathon-2026-grid-starter.git
+cd stl-hackathon-2026-grid-starter && git sparse-checkout set lol meta && cd ../burnlist
+python3 pipeline/grid.py               # about a minute on 8 cores; needs the zstd tool, the zstandard package or Python 3.14
+python3 -m http.server 8091 -d web     # open http://localhost:8091
+```
+
+`STL_DATA_DIR` points at the clone if it lives somewhere else. In PyCharm, the run
+configuration *2b. Build GRID data* does the same.
+
+**How grid.py reads the feeds.** One streaming pass per series file (no decompressed copies
+on disk), in parallel:
+
+- the draft comes from `team-banned-character` and `team-picked-character` events, in
+  exact order;
+- roles come from the first items each player buys (jungle pets, the support item), the
+  lowest gold at 10:00 for support, and early positions for top, mid and bot. Each player's
+  usual role then fixes one-off misreads (pro players rarely change roles);
+- early macro comes from `player-killed-player`, `player-killed-ATierNPC` (dragons, grubs,
+  herald), `player-killed-BTierNPC` (scuttles), `player-destroyed-tower` and players'
+  `totalMoneyEarned`, timed from `series-started-game`;
+- only finished games in sessions GRID marks as valid are used (`meta/games.csv`).
 
 ## Run it locally
 

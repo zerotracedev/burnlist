@@ -69,3 +69,24 @@ test("ban targets compare records with and without a champion", () => {
   assert.equal(k.withoutWins, 0);
   assert.ok(k.lift > 0);
 });
+
+test("pools from games count each player's champions", () => {
+  const p = E.poolsFromGames(games);
+  assert.equal(p.Them.Top["Them-Top"].t1.games, 1);
+  assert.equal(p.Us.Top["Us-Top"].b1.wins, 1);
+});
+
+test("macro profile reads first objectives from the team's side", () => {
+  const g = game("9", "m9", 1, "A", "B", ["a1", "a2", "a3", "a4", "a5"], ["b1", "b2", "b3", "b4", "b5"]);
+  g.early = { firstBlood: { side: "red", t: 200 }, firstDragon: { side: "blue", t: 400 }, gold: { 600: 500, 900: -300 },
+    firstScuttle: { blue: { where: "top", t: 200 }, red: { where: "bot", t: 210 } }, jungleTrail: {}, kills: [[100, "r", 1, 2]] };
+  g.macro.blue.grubs = 3; g.macro.red.grubs = 0;
+  const a = E.macroProfile([g], "A");
+  const b = E.macroProfile([g], "B");
+  assert.equal(a.firstBlood.hit, 0);
+  assert.equal(b.firstBlood.hit, 1);
+  assert.equal(a.gold15, -300);
+  assert.equal(b.gold15, 300);
+  assert.equal(a.bySide.blue.scuttleTop.hit, 1);
+  assert.equal(b.kills[0].ours, true);
+});

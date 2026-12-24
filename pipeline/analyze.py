@@ -129,6 +129,24 @@ def player_pools(players: list[dict], games_by_id: dict[str, dict]) -> dict:
     return json.loads(json.dumps(pools))
 
 
+def player_pools_from_games(games: list[dict]) -> dict:
+    """The same pools as player_pools, built from game records that carry players per role."""
+    pools: dict = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {"games": 0, "wins": 0, "last": ""}))))
+    for g in games:
+        for side in ("blue", "red"):
+            names = g.get("players", {}).get(side, {})
+            for p in g["picks"][side]:
+                player = names.get(p["role"])
+                if not player:
+                    continue
+                cell = pools[g[side]][p["role"]][player][p["champ"]]
+                cell["games"] += 1
+                cell["wins"] += 1 if g["winner"] == side else 0
+                cell["last"] = max(cell["last"], g["date"])
+    return json.loads(json.dumps(pools))
+
+
 def comfort_decay(games: list[dict], pools: dict) -> list[dict]:
     """League-wide: in game N of a series, how often does a player end up on one
     of their own three most-played champions? Fearless should push this down."""

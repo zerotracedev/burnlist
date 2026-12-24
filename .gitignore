@@ -5,3 +5,9 @@ __pycache__/
 .idea/workspace.xml
 .idea/shelf/
 .idea/usage.statistics.xml
+
+# Sky's The Limit 2026 GRID data: licensed, must never be committed
+web/data-grid/
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
